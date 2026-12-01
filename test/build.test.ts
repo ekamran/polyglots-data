@@ -171,11 +171,32 @@ describe('runBuild', () => {
     expect(r2.state.locales).toEqual({})
   })
 
-  it('a project with no set for the locale is left out without a download', async () => {
-    const c = client({ [apiUrl('wp/dev')]: Buffer.from(JSON.stringify({ translation_sets: [] })) })
-    const r = await runBuild(input({ repo: repo([]) }), c)
-    expect(c.calls.some((u) => u.includes('export-translations'))).toBe(false)
-    expect(r.red).toEqual(['tr_TR wp/dev: left out (no translation set for this locale)', 'tr_TR: no project left'])
+  it('a core project with no set for the locale is left out with a warning, without a download', async () => {
+    const c = client({
+      [apiUrl('wp/dev')]: Buffer.from(JSON.stringify({ translation_sets: [] })),
+      [apiUrl('wp-plugins/a/dev')]: api(1), [exportUrl('wp-plugins/a/dev', TR)]: po([['A', 'B']]),
+    })
+    const r = await runBuild(input({ repo: repo(['wp-plugins/a/dev']) }), c)
+    expect(c.calls.some((u) => u.includes('export-translations') && u.includes('/wp/dev/'))).toBe(false)
+    expect(r.red).toEqual([])
+    expect(r.warnings).toEqual(['tr_TR wp/dev: left out (no translation set for this locale)'])
+    expect(r.manifest.tm[0]!.projects).toEqual([{ path: 'wp-plugins/a/dev', units: 1 }])
+  })
+
+  it("a locale's own project with no set for the locale is left out and turns red", async () => {
+    const none = Buffer.from(JSON.stringify({ translation_sets: [] }))
+    const c = client({ [apiUrl('wp/dev')]: api(1), [exportUrl('wp/dev', TR)]: po([['A', 'B']]), [apiUrl('wp-plugins/a/dev')]: none })
+    const r = await runBuild(input({ repo: repo(['wp-plugins/a/dev']) }), c)
+    expect(r.red).toEqual(['tr_TR wp-plugins/a/dev: left out (no translation set for this locale)'])
+  })
+
+  it('a core project whose set disappears after a good build turns stale, not quietly left out', async () => {
+    const files: Record<string, Buffer> = { [apiUrl('wp/dev')]: api(1), [exportUrl('wp/dev', TR)]: po([['A', 'B']]) }
+    const r1 = await runBuild(input({ repo: repo([]) }), client(files))
+    files[apiUrl('wp/dev')] = Buffer.from(JSON.stringify({ translation_sets: [] }))
+    const r2 = await runBuild(input({ repo: repo([]), previous: previousFrom(r1), tag: 'data-20261023-030000', now: new Date('2026-10-23T03:00:00Z') }), client(files))
+    expect(r2.log).toContainEqual(expect.objectContaining({ path: 'wp/dev', action: 'stale' }))
+    expect(r2.manifest.tm[0]!.projects).toEqual([{ path: 'wp/dev', units: 1, stale: now.toISOString() }])
   })
 
   it('leaves a failing rules file out and turns red', async () => {

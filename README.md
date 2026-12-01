@@ -97,6 +97,8 @@ them and is marked stale. A rules file that fails its checks keeps its
 previous entry. Problems are listed in the run summary. The run fails, after
 the release is published, when a rules file fails, a project has been stale
 for more than 28 days or was left out, or a locale is over its size limit.
+A core project that translate.wordpress.org has no translation set for, for
+that locale, is left out with a warning only: the locale cannot fix it.
 
 ## Repository layout
 

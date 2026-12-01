@@ -124,7 +124,10 @@ async function buildLocale(c: Ctx, l: LocaleData, loc: WpLocale): Promise<{ entr
       if (nowMs - Date.parse(staleSince) > STALE_RED_DAYS * DAY) c.red.push(`${l.code} ${path}: stale since ${staleSince} (${o.reason}); last good ${o.last.built}`)
     } else {
       c.log.push({ locale: l.code, path, action: 'missing', units: 0, note: o.reason })
-      c.red.push(`${l.code} ${path}: left out (${o.reason})`)
+      // A core project that translate.wordpress.org never had for this locale is a gap upstream, not a
+      // fault the locale can fix: warn. A locale's own project, or a failed download, stays red.
+      const neverHadSet = sets !== undefined && !set && !own.has(path)
+      ;(neverHadSet ? c.warnings : c.red).push(`${l.code} ${path}: left out (${o.reason})`)
     }
   }
 
