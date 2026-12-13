@@ -31,13 +31,16 @@ guidance: |
 # From the approved translations of wp/dev and wp/dev/admin on
 # translate.wordpress.org, exported on 2026-12-13.
 # Every translated date puts the day first (j F Y, d-m-Y, d/m/Y), and every
-# time keeps the 12-hour clock with am/pm. Most other formats are still the
-# English ones, so only "F j, Y" has a translation to suggest.
+# time keeps the 12-hour clock with am/pm. The day-first order, the 12-hour
+# clock and "j M Y" for the medium date were confirmed by the hi_IN locale
+# team (ekamran) on 2026-12-13.
 dateTime:
   clock: 12h
   order: dmy
   formats:
     'F j, Y': 'j F Y'
+    'M j, Y': 'j M Y'
+    'M j': 'j M'
 
 mistakes:
   - wrong: इंस्टॉल
