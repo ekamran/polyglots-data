@@ -13,9 +13,21 @@
 #
 # Check the file with: polyglots rules check --file locales/el/rules.yaml
 
-schema: 2
+schema: 3
 
 sentenceEnd:
   answers:
     - source: '\?\s*$'
       text: '[;\u037E]\s*$'
+
+# From the approved translations of wp/dev and wp/dev/admin on
+# translate.wordpress.org, exported on 2026-12-13.
+# Day first in every translated date. The clock is left unset: approved
+# strings use both H:i and g:i a.
+dateTime:
+  order: dmy
+  formats:
+    'F j, Y': 'j F Y'
+    'M j, Y': 'j M Y'
+    'M j': 'j M'
+    'n/j/Y': 'j/n/Y'

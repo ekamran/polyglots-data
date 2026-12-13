@@ -13,9 +13,21 @@
 #
 # Check the file with: polyglots rules check --file locales/th/rules.yaml
 
-schema: 2
+schema: 3
 
 # The base letter is matched as a non-mark Thai character, so a long run of combining marks cannot make the expression backtrack (recheck: safe).
 sentenceEnd:
   unmarked: true
   notEnding: '(?:(?!\p{M})\p{Script=Thai})\p{M}*\.\s*$'
+
+# From the approved translations of wp/dev and wp/dev/admin on
+# translate.wordpress.org, exported on 2026-12-13.
+# 24-hour time with "น." after it ("G:i น."), and the day first. "g:i a" is
+# not suggested: polyglots 1.2.0 reports "น" as an unknown date letter,
+# although PHP prints any non-ASCII letter as it is.
+dateTime:
+  clock: 24h
+  order: dmy
+  formats:
+    'F j, Y': 'j F Y'
+    'M j, Y': 'j M Y'

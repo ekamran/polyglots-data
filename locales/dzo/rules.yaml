@@ -15,8 +15,11 @@
 #
 # Check the file with: polyglots rules check --file locales/dzo/rules.yaml
 
-schema: 2
+schema: 3
 
 sentenceEnd:
   answers:
     - text: '(?:[\u0F0D\u0F0E]|[\u0F40\u0F42]\u0F0B?)\s*$'
+
+# dateTime is left out: every approved date format in wp/dev and
+# wp/dev/admin (exported on 2026-12-13) is still the English one.

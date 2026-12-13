@@ -13,7 +13,7 @@
 #
 # Check the file with: polyglots rules check --file locales/es_ES/rules.yaml
 
-schema: 2
+schema: 3
 
 # ampersand: Spanish writes "y".
 rules:
@@ -34,6 +34,19 @@ capitalization: |
 
 # role = rol, as the es glossary writes it.
 guidance: 'Spanish (Spain) translation for WordPress. The WordPress core glossary is the base for all terms; its notes (e.g. "No usar...") are binding. Translate by context, never literally, and prefer natural Spanish over English calques. Theme and plugin names are never translated; for other companies'' products use the company''s own official Spanish name when it has one ("Hojas de cálculo de Google"), otherwise keep the original ("Search Console"). Always use Spanish quotation marks «», nested as «... "..." ...», and always the opening marks ¿ and ¡. Keep typographic characters (..., …, dashes) exactly as in the source. Keep placeholders, HTML and entities intact. The same term or phrase is translated the same way everywhere. Key terms: Dashboard = Escritorio; site = sitio; post = entrada; plugin, shortcode and widget stay untranslated; upload = subir (never cargar); delete = borrar; log in = acceder; settings = ajustes; theme = tema; template = plantilla; role = rol; email = correo electrónico; link = enlace; "clic" has no k.'
+
+# From the approved translations of wp/dev and wp/dev/admin on
+# translate.wordpress.org, exported on 2026-12-13.
+# 24-hour time and the day first, in every translated date and time.
+dateTime:
+  clock: 24h
+  order: dmy
+  formats:
+    'F j, Y': 'j \d\e F \d\e Y'
+    'M j, Y': 'j M Y'
+    'M j': 'j M'
+    'n/j/Y': 'd/m/Y'
+    'g:i a': 'H:i'
 
 mistakes: []
 
