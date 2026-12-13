@@ -1,0 +1,131 @@
+# polyglots rules for es_ES (es)
+#
+# Maintained by the es_ES locale team. Written by Nilo Velez (nilovelez) with
+# the rules builder (https://ada.tools/polyglots/rules-builder/), from the
+# team's sources:
+#   - Guía de traductores, es_ES team handbook (cited as "Guía"):
+#     https://es.wordpress.org/team/handbook/traducciones/guia/
+#   - The es glossary on translate.wordpress.org.
+#   - RAE orthography where the Guía is silent (cited as RAE).
+#
+# The patterns marked "Added" were measured against 45,743 approved es
+# strings; "TM: N" is how many of them match today.
+#
+# Check the file with: polyglots rules check --file locales/es_ES/rules.yaml
+
+schema: 2
+
+# ampersand: Spanish writes "y".
+rules:
+  enable: [ampersand]
+  disable: []
+
+formality: informal
+
+register:
+  audit: '- Reader is addressed informally as singular "tú", never "usted". WordPress speaks as one person in first person singular ("Lo siento, no he podido..."); plural only if the source says "we". Buttons and menus use the infinitive ("Guardar cambios"); calls to action use the tú imperative ("Descarga WordPress"). Flag stiff, passive or impersonal calques ("Se requiere..." instead of "Necesitas..."). Prefer gender-neutral wording only when natural; never "usuario/a".'
+  translate: '- Use singular informal "tú", never "usted". Write as WordPress speaking as one person, first person singular ("Lo siento, no he podido..."); plural only if the source says "we". Buttons, menus and commands use the infinitive ("Guardar cambios"); invitations use the tú imperative ("Descarga WordPress"). Sound natural, not literal: no passive or impersonal calques ("Necesitas una licencia", not "Se requiere..."). Prefer gender-neutral wording when natural; never "usuario/a".'
+
+capitalization: |
+  - {language} uses sentence case, never English-style Title Case: capitalize only the first word of titles, headings, buttons, menu items and labels ("Subir archivo", not "Subir Archivo").
+  - A system element is capitalized only on its first word ("Biblioteca de medios").
+  - Keep capitals for proper nouns, product and brand names and acronyms (WordPress, Jetpack, RSS, URL).
+  - Do not capitalize days, months, languages or nationalities, even when the English source does (lunes, enero, español).
+
+# role = rol, as the es glossary writes it.
+guidance: 'Spanish (Spain) translation for WordPress. The WordPress core glossary is the base for all terms; its notes (e.g. "No usar...") are binding. Translate by context, never literally, and prefer natural Spanish over English calques. Theme and plugin names are never translated; for other companies'' products use the company''s own official Spanish name when it has one ("Hojas de cálculo de Google"), otherwise keep the original ("Search Console"). Always use Spanish quotation marks «», nested as «... "..." ...», and always the opening marks ¿ and ¡. Keep typographic characters (..., …, dashes) exactly as in the source. Keep placeholders, HTML and entities intact. The same term or phrase is translated the same way everywhere. Key terms: Dashboard = Escritorio; site = sitio; post = entrada; plugin, shortcode and widget stay untranslated; upload = subir (never cargar); delete = borrar; log in = acceder; settings = ajustes; theme = tema; template = plantilla; role = rol; email = correo electrónico; link = enlace; "clic" has no k.'
+
+mistakes: []
+
+patterns:
+  # Glossary: sorry. A pattern, not a mistake, so the source can be read:
+  # "Sorry, we couldn't…" is "Lo sentimos, no hemos podido…". `when` matches
+  # text, not words: the space keeps "allowed" or "answer" from counting.
+  - find: 'lo sentimos'
+    ignoreCase: true
+    level: hint
+    when: {notSource: 'we '}
+    note: 'WordPress speaks in first person singular: "Lo siento". "Lo sentimos" only when the source says "we" (glossary: sorry).'
+
+  - find: '(sitio|página) web'
+    level: hint
+    ignoreCase: true
+    when: {notSource: web}
+    note: 'Glossary: “site” is “sitio”, not “sitio web” or “página web”, unless the source says website or web page.'
+
+  # Added. RAE. A question opens with ¿. TM: 0. Only a question mark after a
+  # letter and before a space, a tag or the end counts, so a URL query string
+  # stays quiet.
+  - find: '^(?![\s\S]*¿)[\s\S]*\p{L}\?(?=\s|$|<|"|»)'
+    level: hint
+    note: Spanish opens a question with "¿", as in "¿Quieres borrarlo?"
+
+  # Added. RAE. An exclamation opens with ¡. TM: 1.
+  - find: '^(?![\s\S]*¡)[\s\S]*\p{L}!(?=\s|$|<|"|»)'
+    level: hint
+    note: Spanish opens an exclamation with "¡", as in "¡Listo!"
+
+  # Added. Tuteo. A formal imperative at the start of a sentence: only forms
+  # that cannot be the tú imperative, and only at a sentence start, where a
+  # subjunctive ("cuando vuelva a estar online") cannot stand. TM: 3, all real.
+  - find: '(?:^|[.:!?]\s+|[¡¿>]\s*)(?:Haga|Introduzca|Seleccione|Pulse|Escriba|Elija|Asegúrese|Inténtelo|Compruebe|Póngase|Contacte|Utilice|Actualice|Ingrese|Vuelva a intentarlo|Espere|Revise|Cree|Añada|Guarde|Visite|Copie|Pegue|Instale|Disculpe|Tenga en cuenta)(?![\p{L}\p{M}])'
+    level: hint
+    note: The es_ES team addresses the reader as tú, not usted; write "Haz",
+      "Introduce", "Selecciona", "Ten en cuenta"
+
+  # Added. Tuteo. TM: 0.
+  - find: '(?<![\p{L}\p{M}])(?:[Uu]sted(?:es)?|Uds?\.)(?![\p{L}\p{M}])'
+    level: hint
+    note: The es_ES team addresses the reader as tú, not usted
+
+  # Added. Tuteo. "su" for the reader's things, when the source says "your".
+  # Also correct as the third person, which is why it only asks. TM: 17.
+  - find: '(?<![\p{L}\p{M}])[Ss]us? (?=sitio|cuenta|contraseña|perfil|correo|tienda|navegador|dispositivo|nombre de usuario|email|carrito|pedido|web|plugin|tema|archivo)'
+    level: hint
+    when: {source: 'your'}
+    note: If this "su" is the reader's, the es_ES team writes "tu" (tuteo)
+
+  # Added. RAE. "y" becomes "e" before an i sound, "o" becomes "u" before an o
+  # sound. hie- (hierba) keeps "y". TM: 2 and 2.
+  - find: '(?<![\p{L}\p{M}/=&?])y (?=[iIíÍ]\p{L}|[hH][iIíÍ](?![aeoáéó]))'
+    level: hint
+    note: Before a word starting with an i sound "y" becomes "e", as in "Ajustes
+      e información"
+  - find: '(?<![\p{L}\p{M}/=&?])o (?=[oOóÓ]\p{L}|[hH][oOóÓ]\p{L})'
+    level: hint
+    note: Before a word starting with an o sound "o" becomes "u", as in "Mostrar u
+      ocultar"
+
+  # Added. Days, months and languages are lower case mid-sentence (see
+  # capitalization). TM: 1 and 3.
+  - find: '(?<=[\p{Ll},;]\s)(?:Lunes|Martes|Miércoles|Jueves|Viernes|Sábado|Domingo|Enero|Febrero|Marzo|Abril|Mayo|Junio|Julio|Agosto|Septiembre|Octubre|Noviembre|Diciembre)(?![\p{L}\p{M}])'
+    level: hint
+    note: Spanish writes days and months in lower case, as "28 de junio"
+  - find: '(?<=[\p{Ll},;]\s)(?:Español|Inglés|Francés|Alemán|Italiano|Portugués|Catalán|Gallego|Euskera|Neerlandés|Ruso|Chino|Japonés|Árabe)(?![\p{L}\p{M}])'
+    level: hint
+    note: Spanish writes languages in lower case, as "disponible en inglés"
+
+  # Added. Anglicisms. TM: 0 each, outside URLs.
+  - find: '(?<![\p{L}\p{M}/-])(?:customiz|logue|logea|deslogue|clicke|cliquea|resete)\p{L}*'
+    ignoreCase: true
+    level: hint
+    note: An anglicism; WordPress in Spanish writes personalizar, acceder,
+      hacer clic, restablecer
+
+  # Added. Typographic characters follow the source (see guidance).
+  - find: '(?<!\.)\.\.\.(?!\.)'
+    level: hint
+    when: {source: '…'}
+    note: The source uses the ellipsis character (…); use it too
+  - text: '…'
+    level: hint
+    when: {source: '...'}
+    note: The source uses three full stops; keep them as in the source
+
+sentenceEnd:
+  answers:
+    - text: '»\.$'
+      source: '\.["”]$'
+    - text: '[?!]»$'
+      source: '[?!]["”]$'
+  notEnding: '(\.{3}|…)$'

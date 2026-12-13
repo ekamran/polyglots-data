@@ -1,0 +1,7 @@
+locale: es_ES
+maintainers:
+  - wporg: nilovelez
+    github: nilovelez
+    role: Locale Manager
+rules:
+  status: maintained
