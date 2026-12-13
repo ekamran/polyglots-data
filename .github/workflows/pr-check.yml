@@ -5,8 +5,10 @@ name: PR check
 # from the pull request runs here: its tree is only read, and its packages
 # are installed without scripts. The one exception is the maintainer's pull
 # request, whose own polyglots validates the rules files, so a pin bump and
-# the files that need it can land together. No cache: a cache written here
-# would be shared with the base branch.
+# the files that need it can land together. tsx runs in the pull request's
+# tree, so it is pointed at the trusted tsconfig: the pull request's own
+# tsconfig `paths` would otherwise redirect the checker's imports to its
+# files. No cache: a cache written here would be shared with the base branch.
 on:
   pull_request_target:
     types: [opened, synchronize, reopened]
@@ -51,4 +53,4 @@ jobs:
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
         run: |
           git fetch --no-tags --quiet https://github.com/${{ github.repository }}.git "$BASE_SHA"
-          ../trusted/node_modules/.bin/tsx ../trusted/src/cli/check.ts --base "$BASE_SHA" --head "$HEAD_SHA" --author "$PR_AUTHOR"
+          ../trusted/node_modules/.bin/tsx --tsconfig ../trusted/tsconfig.json ../trusted/src/cli/check.ts --base "$BASE_SHA" --head "$HEAD_SHA" --author "$PR_AUTHOR"
