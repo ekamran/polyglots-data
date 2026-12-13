@@ -197,7 +197,7 @@ function rulesEntries(c: Ctx): RulesEntry[] {
       c.assets.set(name, bytes)
       return {
         locale: code, slug: manifestSlug(loc), url: releaseUrl(input.tag, name), sha512: sha512(bytes), schema,
-        minPolyglots: minPolyglotsFor(schema, input.minPolyglots), status: meta.rules.status, maintainers: meta.maintainers.map((m) => m.wporg),
+        minPolyglots: minPolyglotsFor(schema, input.minPolyglots, bytes.toString('utf8')), status: meta.rules.status, maintainers: meta.maintainers.map((m) => m.wporg),
       }
     }
     for (const o of [...(r.older ?? [])].sort((a, b) => a.schema - b.schema)) {

@@ -15,8 +15,38 @@ export const OLDEST_SCHEMA = 2
  */
 export const SCHEMA_MIN_POLYGLOTS: Readonly<Record<number, string>> = { 2: '1.0.0', 3: '1.2.0' }
 
-export function minPolyglotsFor(schema: number, pin: string): string {
-  return SCHEMA_MIN_POLYGLOTS[schema] ?? pin
+/**
+ * Later polyglots releases that a file needs for what it says, not for its
+ * schema. Before 1.8.0 the rules check, which also runs when a client loads
+ * the file, read any non-ASCII letter in a dateTime.formats value as an
+ * unknown PHP date letter and refused the file ("G:i น."). Such a row takes
+ * 1.8.0, so an older client takes the schema 2 row instead.
+ */
+const FEATURE_MIN_POLYGLOTS: ReadonlyArray<{ version: string; needs: (rules: unknown) => boolean }> = [
+  {
+    version: '1.8.0',
+    needs: (rules) => {
+      const formats = (rules as { dateTime?: { formats?: Record<string, unknown> } } | null)?.dateTime?.formats
+      // An escaped letter ("\น") was always text; drop those, then the ASCII, and look for a letter.
+      const unescaped = (v: unknown) => typeof v === 'string' ? v.replace(/\\./gsu, '').replace(/[\x00-\x7F]/gu, '') : ''
+      return Object.values(formats ?? {}).some((v) => /\p{L}/u.test(unescaped(v)))
+    },
+  },
+]
+
+export function minPolyglotsFor(schema: number, pin: string, text?: string): string {
+  let min = SCHEMA_MIN_POLYGLOTS[schema] ?? pin
+  if (text === undefined) return min
+  const rules: unknown = YAML.parse(text)
+  for (const f of FEATURE_MIN_POLYGLOTS) if (f.needs(rules) && compareVersions(f.version, min) > 0) min = f.version
+  return min
+}
+
+function compareVersions(a: string, b: string): number {
+  const pa = a.split('.').map(Number)
+  const pb = b.split('.').map(Number)
+  for (let i = 0; i < 3; i++) if ((pa[i] ?? 0) !== (pb[i] ?? 0)) return (pa[i] ?? 0) - (pb[i] ?? 0)
+  return 0
 }
 
 export interface Downlevel { schema: number; bytes: Buffer }

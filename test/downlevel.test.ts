@@ -98,6 +98,16 @@ describe('downlevels', () => {
     expect(minPolyglotsFor(2, '1.2.0')).toBe('1.0.0')
     expect(minPolyglotsFor(3, '1.2.0')).toBe('1.2.0')
   })
+
+  it('asks for 1.8.0 when a suggested date format has a non-ASCII letter', () => {
+    const file = (f: string) => `schema: 3\ndateTime:\n  formats:\n    'g:i a': '${f}'\n`
+    expect(minPolyglotsFor(3, '1.8.0', file('G:i น.'))).toBe('1.8.0')
+    expect(minPolyglotsFor(3, '1.8.0', file('H:i'))).toBe('1.2.0')
+    expect(minPolyglotsFor(3, '1.8.0', file('j \\d\\e F'))).toBe('1.2.0')
+    expect(minPolyglotsFor(3, '1.8.0', 'schema: 3\n')).toBe('1.2.0')
+    // The schema 2 row has no dateTime and stays readable by every client.
+    expect(minPolyglotsFor(2, '1.8.0', 'schema: 2\n')).toBe('1.0.0')
+  })
 })
 
 describe('checkOlderRules', () => {
