@@ -4,4 +4,4 @@ maintainers:
     github: ekamran
     role: Locale Manager
 rules:
-  status: draft
+  status: maintained
