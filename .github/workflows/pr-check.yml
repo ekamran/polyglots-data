@@ -38,6 +38,9 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
           persist-credentials: false
+          # The fork's tree is only read by the trusted checker (see the top of
+          # this file); nothing in it runs, and the token is read-only.
+          allow-unsafe-pr-checkout: true
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: '24.16.0'
