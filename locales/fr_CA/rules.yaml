@@ -1,0 +1,130 @@
+# polyglots rules for fr_CA (fr-ca)
+#
+# Draft for the fr_CA locale team to review, not yet confirmed by them.
+# Taken from the team's own sources:
+#   - Avant de débuter des traductions (the start guide, cited as "Guide"):
+#     https://fr-ca.wordpress.org/team/?p=73
+#   - The fr-ca glossary on translate.wordpress.org, exported on 2026-12-16
+#     (cited as "Glossary"; several entries cite the OQLF):
+#     https://translate.wordpress.org/locale/fr-ca/default/glossary/
+#
+# Every pattern was measured against the 11,051 approved fr-ca strings of
+# wp/dev and wp/dev/admin, exported on 2026-12-16; "TM: N" is how many of them
+# match today, and what those matches are. The Guide says the team imports
+# fr and fr-be translations by script: 7,685 of these strings are identical
+# to fr, so typography in the TM is mostly that of fr. Only the 3,366 strings
+# that differ from fr were used to judge fr-ca's own habits.
+#
+# Check the file with: polyglots rules check --file locales/fr_CA/rules.yaml
+
+schema: 3
+
+rules:
+  enable: []
+  disable: []
+
+# Approved strings address the reader as "vous" (995 strings), "tu" in 3.
+# The Guide uses "tu" for volunteers, not for the interface.
+formality: formal
+
+register:
+  audit: '- The reader is addressed formally as "vous", never "tu". Buttons and actions use the infinitive ("Enregistrer les modifications"); help text uses the vous imperative. The text is Canadian French: flag France-only usage where the glossary has a Quebec term (courriel, blogue, témoin, infolettre). Flag literal translations and needless passives.'
+  translate: '- Address the reader formally as "vous", never "tu". Use the infinitive for buttons and actions ("Enregistrer les modifications") and the vous imperative for help text. Write Canadian French: use the Quebec terms of the glossary (courriel, blogue, témoin, infolettre), not the France forms. Write short, clear, active sentences; never translate literally.'
+
+capitalization: |
+  - {language} does not copy English capitals: write everything in lower case except the first word of a sentence, proper nouns and acronyms. This also applies to titles, headings, buttons and menu items.
+  - Days, months and language names are in lower case.
+  - WordPress is always written with a capital W and P.
+
+# Key terms from the Glossary that the approved strings also follow
+# (source term -> TM count): email -> courriel 129 of 140, upload ->
+# téléverser 128 of 173, sidebar -> colonne latérale 36 of 43, pattern ->
+# composition 143 of 158, shortcode kept 7 of 8. Glossary terms that the TM
+# does not follow (status = statut, spam = pourriel, deprecated = déconseillé,
+# username = nom d’utilisateur) are left out until the team decides.
+guidance: 'French (Canada) translation for WordPress. The fr-ca glossary is binding; it follows the OQLF. Never write "email" or "e-mail": write courriel and adresse courriel. Use the guillemets « … », the ellipsis …, and the decimal comma. Theme and plugin names and URLs are never translated. Keep placeholders, HTML, entities and the spaces around placeholders intact. Key terms: plugin = extension; post = article; email = courriel; blog = blogue; cookie = témoin; newsletter = infolettre; upload = téléverser (télécharger is download); trackback = rétrolien; bug = bogue; Dashboard = Tableau de bord; Settings = Réglages; sidebar = colonne latérale; template = modèle; pattern = composition; tag = étiquette; shortcode = shortcode (not translated); featured image = image mise en avant; attachment = fichier joint; log in = se connecter; Save = Enregistrer; upgrade = mettre à niveau.'
+
+# From the approved translations of wp/dev and wp/dev/admin, exported on
+# 2026-12-16. Every translated date puts the day first and every translated
+# time uses the 24-hour clock. Only formats where all approved strings agree
+# are suggested. "M j, Y" is left out ("j M Y" in one string, "j F Y" in
+# another), and so are times: "g:i a" is "G \h i" in one string and
+# "G \h i \m\i\n" in another.
+dateTime:
+  clock: 24h
+  order: dmy
+  formats:
+    'F j, Y': 'j F Y'
+    'M j': 'j M'
+    'n/j/Y': 'j/n/Y'
+
+mistakes: []
+
+patterns:
+  # The apostrophe is ’ (U+2019) or ', never the opening quote ‘ (U+2018).
+  # ‘ between two letters is always wrong in French. TM: 66, all real
+  # ("s‘est", "d‘ombre", "L‘élément"), most from the fr import.
+  - find: "(?<=\\p{L})\u2018(?=\\p{L})"
+    replace: '’'
+    level: fix
+    note: 'The apostrophe is ’, not the opening quote ‘'
+
+  # Guide: "nous n’utilisons pas l’expression « email »"; Glossary: email =
+  # courriel. URLs and addresses are left out. TM: 0.
+  - find: '(?<![\p{L}\p{N}@/._%-])(?:e-?mails?|mails?)(?![\p{L}\p{N}@/._-])'
+    ignoreCase: true
+    level: hint
+    note: 'Guide: fr-ca writes "courriel" (adresse courriel), never "email" or "e-mail"'
+
+  # Glossary: blog = blogue. TM: 3 ("blog", "Page d’accueil du blog", le
+  # mode « blog »), against 28 strings with blogue.
+  - find: '(?<![\p{L}\p{N}/._-])blogs?(?![\p{L}\p{N}/._-])'
+    ignoreCase: true
+    level: hint
+    note: 'Glossary: blog is "blogue" in fr-ca'
+
+  # Glossary: cookie = témoin. TM: 5 ("les cookies sont bloqués", ...),
+  # against 12 strings with témoin.
+  - find: '(?<![\p{L}\p{N}/._-])cookies?(?![\p{L}\p{N}/._-])'
+    ignoreCase: true
+    level: hint
+    note: 'Glossary: cookie is "témoin" in fr-ca'
+
+  # Glossary: newsletter = infolettre. TM: 0.
+  - find: '(?<![\p{L}\p{N}/._-])newsletters?(?![\p{L}\p{N}/._-])'
+    ignoreCase: true
+    level: hint
+    note: 'Glossary: newsletter is "infolettre" in fr-ca'
+
+  # Glossary: plugin = extension. URLs and file names are left out. TM: 0.
+  - find: '(?<![\p{L}\p{N}/._-])plugins?(?![\p{L}\p{N}/._-])'
+    ignoreCase: true
+    level: hint
+    note: 'Glossary: plugin is "extension"'
+
+  # Glossary: upload = téléverser; télécharger is download. Only when the
+  # source says upload and not download. TM: 2 ("téléchargez votre vidéo sur
+  # YouTube", "barre de téléchargement").
+  - find: 'télécharg'
+    ignoreCase: true
+    level: hint
+    when: {source: 'upload', notSource: 'download'}
+    note: 'Glossary: upload is "téléverser"; "télécharger" is download'
+
+  # The ellipsis is one character. TM: 17, all real ("Chargement en
+  # cours...", "Personnalisée...").
+  - find: '(?<!\.)\.\.\.(?!\.)'
+    level: hint
+    note: 'Use the ellipsis character …, not three full stops'
+
+  # WordPress with a capital P. URLs are left out. TM: 0.
+  - find: '(?<![\p{L}\p{N}/._-])Wordpress'
+    level: hint
+    note: 'WordPress is written with a capital W and a capital P'
+
+  # The interface says "vous". TM: 3: a line of a poem in a sample pattern,
+  # a list of stop words, and "inutile de vérifier tes courriels", which the
+  # team may want to look at.
+  - find: '(?<![\p{L}\p{M}''’-])(?:[Tt]u|[Tt]oi|[Tt]on|[Tt]es|[Tt]’)(?![\p{L}\p{M}''’-])'
+    level: hint
+    note: 'The fr-ca interface addresses the reader as "vous", not "tu"'
