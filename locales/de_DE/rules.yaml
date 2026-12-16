@@ -114,7 +114,10 @@ patterns:
     note: Put a non-breaking space between the number and %, as "40 %"
 
   # SG Rechtschreibung, Gedankenstrich: the en dash, with a non-breaking space
-  # before it (41 strings in core). TM: 0, 0 and 3 (all real).
+  # before it (41 strings in core). TM: 0, 0 and 3 (all real: two browser
+  # titles and one seek() string; the de_DE GTE confirmed core is not yet
+  # 100% here, 2026-12-16). In a dash pair used as brackets, the first dash
+  # takes the non-breaking space after it: "Wort – Einschub – weiter".
   - text: '—'
     level: hint
     note: German uses the en dash (–) as Gedankenstrich, not the em dash
@@ -123,7 +126,22 @@ patterns:
     note: Use the dash (–) with a non-breaking space before it, not a hyphen
   - find: '[^ \s] – '
     level: hint
-    note: Put a non-breaking space before the dash, as "Wird hochgeladen – %s"
+    note: Put a non-breaking space before the dash, as "Wird hochgeladen – %s". In a dash pair used as brackets, the first dash takes it after
+
+  # A dash pair used as brackets: the first dash takes the non-breaking space
+  # after it, not before ("Wort – Einschub – weiter"). The de_DE GTE
+  # confirmed the rule on 2026-12-16. TM: 6 pairs, 1 wrong ("Website – vom
+  # Header bis zum Footer – mithilfe von Blöcken").
+  - find: "\u00a0– [^–<\n]{1,150}?\u00a0–"
+    level: hint
+    note: 'In a dash pair used as brackets, put the non-breaking space after the first dash, as "Wort – Einschub – weiter"'
+
+  # A non-breaking space between the day and the month, so the line never
+  # ends on the day's full stop ("6. Mai"). The de_DE GTE confirmed the rule
+  # on 2026-12-16. TM: 4 dates, all with it; 0 without.
+  - find: "(?<![\\p{N}])\\p{N}{1,2}\\. (?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)(?![\\p{L}])"
+    level: hint
+    note: 'Put a non-breaking space between the day and the month, as "6. Mai"'
 
   # The ellipsis: core writes a non-breaking space and the ellipsis character
   # (66 strings), never three full stops or a glued "…". TM: 0 each.
