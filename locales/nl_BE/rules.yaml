@@ -1,0 +1,110 @@
+# polyglots rules for nl_BE (nl-be)
+#
+# Draft for the nl_BE locale team to review, not yet confirmed by them.
+# Written from the team's sources:
+#   - "WordPress in je eigen taal vertalen (nl_BE)", section Stijlregels
+#     (cited as "SR"): https://nl-be.wordpress.org/vertaling/
+#     SR points to Taaladvies (taaladvies.net) for style and the Woordenlijst
+#     (woordenlijst.org) for spelling.
+#   - The nl-be glossary on translate.wordpress.org, whose notes are often
+#     binding ("Geen tekenreeks!", "Zonder streepje."):
+#     https://translate.wordpress.org/locale/nl-be/default/glossary/
+#
+# nl_BE is not nl_NL with a few words changed. The glossary differs on key
+# points: site = website (not site), the verb update = bijwerken (nl_NL:
+# updaten), log out = uitloggen. Core also writes "je kan" (218 strings,
+# "je kunt" 0) and "performantie".
+#
+# Each pattern was measured against the 12,214 approved strings (plural
+# forms counted one by one) of wp/dev and wp/dev/admin, exported on
+# 2026-12-16; "TM: N" is how many of them match.
+#
+# Check the file with: polyglots rules check --file locales/nl_BE/rules.yaml
+
+schema: 3
+
+# SR: "Hoofdlettergebruik! Neem dit niet over van het Engels." Glossary
+# example: Full Size = Volledige grootte.
+rules:
+  enable: [title-case]
+  disable: []
+
+formality: informal
+
+# SR: the informal "je" form, never "u"; "please" and "sorry" are left out;
+# simple language, never literal.
+register: '- Address the reader informally with "je/jouw", never "u/uw". Leave "please" and "sorry" out: no "alstublieft", "alsjeblieft" or "sorry". Simple, plain language; never translate word for word: reword a string when that reads better.'
+
+capitalization: |
+  - {language} uses sentence case, not English Title Case: only the first word and names are capitalized ("Full Size" is "Volledige grootte"). Brand, plugin and theme names keep their own casing (WordPress, WooCommerce, YouTube, GitHub).
+  - {language} writes days of the week and months in lower case (maandag, januari).
+  - The digraph ij is capitalized as a whole at the start of a sentence or name: "IJsland", never "Ijsland".
+
+guidance: 'Dutch (Belgium) translation for WordPress, informal "je" register. The nl-be glossary is binding, and so are its notes. Spelling follows the Woordenlijst, style follows Taaladvies. Use simple language and do not translate literally. Plugin and theme names are never translated. Belgian Dutch usage: "je kan" (not "je kunt"), "performantie" for website performance. Key terms: site = website (also in Site Health = Websitediagnose; but site editor = site-editor); post = bericht; page = pagina; comment = reactie; draft = concept; excerpt = samenvatting; featured image = uitgelichte afbeelding; tagline = slogan; theme = thema; child theme = subthema; plugin = plugin (no hyphen); block editor = blok-editor; menu item = menu-item; string = string (never tekenreeks); slug = slug; fonts = lettertypes; paragraph = paragraaf (not alinea); sidebar = zijbalk; toolbar = werkbalk; Trash = prullenmand; log out = uitloggen (not afmelden); the verb update = bijwerken (Update now = Nu bijwerken), the noun update = update; email = e-mail, email address = e-mailadres; setup = installatie; successfully = succesvol; social media = sociale media.'
+
+# From the approved translations of wp/dev and wp/dev/admin, exported on
+# 2026-12-16. All agree (F j, Y: 3; M j, Y: 2; others 1 each): the day
+# first, 24-hour time with H. The glossary's g:i a = H:i agrees; its date
+# entries do not (it gives F j, Y = j M Y and M j, Y = j F Y), so core wins
+# here until the team decides.
+dateTime:
+  clock: 24h
+  order: dmy
+  formats:
+    'F j, Y': 'j F Y'
+    'M j, Y': 'j M Y'
+    'M j': 'j M'
+    'n/j/Y': 'j/m/Y'
+    'g:i a': 'H:i'
+
+# Literal, case-insensitive, anywhere in a translation.
+mistakes:
+  # Glossary: string = string, "Geen tekenreeks!". TM: 3, all real.
+  - wrong: tekenreeks
+    right: string
+    note: 'The nl-be glossary keeps "string": never "tekenreeks".'
+  # Glossary: plug-in = plugin, "Zonder streepje.". TM: 1, real.
+  - wrong: plug-in
+    right: plugin
+    note: The nl-be glossary writes "plugin", without a hyphen.
+  # Glossary: fonts = lettertypes, "Niet lettertypen". TM: 0.
+  - wrong: lettertypen
+    right: lettertypes
+    note: 'The nl-be glossary writes "lettertypes", not "lettertypen".'
+
+patterns:
+  # SR: "We gebruiken de informele 'je' vorm en geen 'u'." A "u" or "uw" as
+  # a word; %u (a placeholder) and Ctrl+U are skipped. TM: 2, both real
+  # ("op uw site" in a je string).
+  - find: '(?<![\p{L}\p{M}\p{N}%+\\''’.-])[Uu]w?(?![\p{L}\p{M}\p{N}''’.-])'
+    level: hint
+    note: The nl_BE team addresses the reader as "je/jouw", not "u/uw"
+
+  # SR: "please" and "sorry" are left out. TM: 0.
+  - find: '(?<![\p{L}])(?:alstublieft|alsjeblieft|a\.u\.b\.|aub|sorry)(?![\p{L}])'
+    ignoreCase: true
+    level: hint
+    note: The nl_BE team leaves "please" and "sorry" out
+
+  # Glossary: site = website. Only a whole word "site", so "site-editor"
+  # (glossary) stays quiet. TM: 6: five real ("deze site", "uw site"), one
+  # a "site:" label in an email that could also be "website:".
+  - find: '(?<![\p{L}\p{N}_./#-])site(?![\p{L}\p{N}_/#-])'
+    ignoreCase: true
+    level: hint
+    when: {source: 'site'}
+    note: The nl-be glossary translates "site" as "website"
+
+  # Glossary: log out = uitloggen, "niet afmelden". "Afmelden" is right for
+  # unsubscribing, so only when the source says log out. TM: 1, real.
+  - find: 'afmeld|afgemeld'
+    ignoreCase: true
+    level: hint
+    when: {source: 'log out'}
+    note: The nl-be glossary translates "log out" as "uitloggen", not "afmelden"
+
+  # Glossary: paragraph = paragraaf, "Geen alinea". TM: 0.
+  - text: 'alinea'
+    level: hint
+    when: {source: 'paragraph'}
+    note: The nl-be glossary translates "paragraph" as "paragraaf", not "alinea"

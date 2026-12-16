@@ -1,0 +1,177 @@
+# polyglots rules for de_CH (de-ch)
+#
+# Draft for the de_CH locale team to review, not yet confirmed by them.
+# Written from the team's sources:
+#   - The de_CH translation page of the de-ch team handbook (cited as "HB"),
+#     last updated 2026-07-25:
+#     https://de-ch.wordpress.org/team/handbook/uebersetzungen/
+#     HB says de_CH is not translated directly: the team completes de_DE
+#     (informal), rewrites it into de_DE_formal, converts both with the PO
+#     Converter and imports them, then adapts what the converter misses. So
+#     the de_DE Style Guide (cited as "SG") applies, as HB says:
+#     https://de.wordpress.org/team/handbook/polyglots-team/style-guide/
+#   - The PO Converter de_DE > de_CH that HB links (cited as "PO Converter"):
+#     https://po.wpswitzerland.ch/ (code:
+#     https://github.com/WPSwitzerland/wordpress-de-ch/blob/HEAD/web/index.php).
+#     It replaces ß with ss, „ with «, “ with », Fahrrad with Velo, and sets
+#     the thousands separator to ' and the decimal point to . in core.
+#   - The de-ch glossary on translate.wordpress.org:
+#     https://translate.wordpress.org/locale/de-ch/default/glossary/
+#     It is older than the TM in places (excerpt = Auszug, while core writes
+#     Textauszug 36 times); only terms where the glossary and the TM agree
+#     are in guidance.
+#
+# This file is for the default de-ch set, which addresses the reader as
+# "Sie" (HB: "de_CH formal"; TM: 1,634 strings with Sie/Ihr after a
+# lowercase letter or a comma, 0 with du/dein). The informal set has its
+# own glossary: https://translate.wordpress.org/locale/de-ch/informal/glossary/
+#
+# Each pattern was measured against the 12,217 approved strings (plural
+# forms counted one by one) of wp/dev and wp/dev/admin, exported on
+# 2026-12-16; "TM: N" is how many of them match.
+#
+# Check the file with: polyglots rules check --file locales/de_CH/rules.yaml
+
+schema: 3
+
+# ampersand: SG Rechtschreibung, "&-Zeichen": German writes "und".
+rules:
+  enable: [ampersand]
+  disable: []
+
+formality: formal
+
+register:
+  audit: '- Reader is addressed formally with capitalized "Sie", "Ihr", "Ihnen", never "du". UI labels and buttons use the infinitive ("Benutzer hinzufügen"); an English imperative becomes a Sie imperative ("Drücken Sie F1 …"). Headings use a nominalized verb ("Hinzufügen von Benutzern"). Flag colloquial forms (fürs, nochmal), word-for-word translations, and software that "wants" or "knows".'
+  translate: '- Use formal "Sie" with capitalized Sie, Ihr, Ihnen; never "du". UI labels and buttons: infinitive ("Benutzer hinzufügen"); English imperative: Sie imperative ("Drücken Sie F1 …"). Headings: nominalized verb ("Hinzufügen von Benutzern"). Short active sentences, never word for word. No colloquial forms (für das, noch einmal).'
+
+capitalization: |
+  - {language} follows the official German spelling rules: nouns and nominalized words are capitalized, everything else is not. Never copy English Title Case: in a title only the first word and the nouns are capitalized ("Neuen Beitrag erstellen").
+  - The formal address is capitalized: Sie, Ihr, Ihnen, Ihre.
+  - Keep product, plugin and theme names exactly as written (WordPress, Jetpack, WooCommerce); they are not translated.
+  - A title, heading or label has no full stop at the end, even when the English source has one (SG Titel).
+
+guidance: 'German (Switzerland) translation for WordPress, formal "Sie" register. The text is Swiss Standard German: never ß, always ss ("anschliessend", "Grösse"); quotation marks are guillemets «…», with the full stop after the closing mark; Swiss words where they exist (Velo, parkieren); the thousands separator is an apostrophe (1''000) and the decimal point a full stop. Otherwise the de_DE style guide applies: a non-breaking space between a number and % (40 %), inside z. B. and d. h., before the ellipsis character ("Wird gesucht …"), never three full stops; the en dash (–), never — or a hyphen. Dates: day first with a full stop (6. Mai 2015, 13.6.2013); 24-hour time; an English "@" in a date becomes a comma. Compounds take hyphens when a part is a product name, abbreviation, letter or digit (WordPress-Dashboard). Key terms: site = Website (not Webseite); post = Beitrag; page = Seite; plugin = Plugin; theme = Theme; featured image = Beitragsbild; media library = Mediathek; slug = Titelform; tag = Schlagwort; post type = Inhaltstyp; user = Benutzer; role = Rolle; account = Konto; log in/out = anmelden/abmelden; email = E-Mail, email address = E-Mail-Adresse; sidebar = Seitenleiste; toolbar = Werkzeugleiste; header/footer = Header/Footer.'
+
+# From the approved translations of wp/dev and wp/dev/admin, exported on
+# 2026-12-16. All agree (F j, Y: 3; M j, Y: 2; others 1 each): the day
+# first with a full stop, 24-hour time with no leading zero. Unlike de_DE,
+# de_CH core has a plain space after "j.", not a non-breaking one.
+dateTime:
+  clock: 24h
+  order: dmy
+  formats:
+    'F j, Y': 'j. F Y'
+    'M j, Y': 'j. M Y'
+    'M j': 'j. M'
+    'n/j/Y': 'j.n.Y'
+    'g:i a': 'G:i'
+
+# Glossary: plugin = Plugin. TM: 0.
+mistakes:
+  - wrong: Plug-in
+    right: Plugin
+    note: The de-ch glossary writes "Plugin".
+
+patterns:
+  # HB: "In der Schweiz kennen wir kein Eszett"; the PO Converter replaces
+  # every ß with ss. Never right in de_CH, so a fix. Skipped when the source
+  # itself has ß (a German name or quote). TM: 0.
+  - find: 'ß'
+    replace: 'ss'
+    level: fix
+    when: {notSource: 'ß'}
+    note: Swiss Standard German has no ß; write ss, as "anschliessend"
+
+  # HB: Swiss guillemets; the PO Converter replaces „ with «. TM: 0.
+  - find: '„'
+    replace: '«'
+    level: fix
+    when: {notSource: '„'}
+    note: de_CH opens a quotation with «, as in «Entwurf»
+  - find: '[“”]'
+    level: hint
+    when: {notSource: '“'}
+    note: de_CH quotes with guillemets, as in «Entwurf»
+  # Straight quotes around a word. TM: 0.
+  - find: '(?<![=\p{L}\p{N}])"[\p{L}%][^"<>=]{0,80}"(?![\p{L}>])'
+    level: hint
+    note: de_CH quotes with guillemets, as in «Entwurf»
+
+  # HB and the default set: Sie, not du. Any case, not inside code or paths.
+  # TM: 0.
+  - find: '(?<![\p{L}\p{N}_./=-])(?:du|dich|dir|dein|deine|deinen|deinem|deiner|deines)(?![\p{L}\p{N}_./=-])'
+    ignoreCase: true
+    level: hint
+    note: The default de_CH set addresses the reader as "Sie"; "du" belongs to the informal set
+
+  # HB: the Swiss thousands separator; core sets it to an apostrophe. A
+  # full stop there reads as a decimal point in Switzerland. TM: 2, both
+  # real ("über 1.000 kostenlosen Themes").
+  - find: '(?<![\p{N}.,])\p{N}{1,3}\.\p{N}{3}(?![\p{N}.])'
+    level: hint
+    note: The Swiss thousands separator is an apostrophe, as "1'000"; a full stop is the decimal point
+
+  # SG Stilistisches, Umgangssprache. TM: 0.
+  - find: '(?<![\p{L}\p{M}])(?:fürs|vorm|drauf|nochmal)(?![\p{L}\p{M}])'
+    ignoreCase: true
+    level: hint
+    note: Colloquial; write "für das", "vor dem", "darauf", "noch einmal"
+
+  # Glossary: log in = anmelden, log out = abmelden. TM: 0.
+  - find: '(?<![\p{L}])(?:ein|aus)(?:ge)?logg'
+    ignoreCase: true
+    level: hint
+    note: The de-ch glossary writes "anmelden" and "abmelden"
+
+  # Glossary: site = Website. A web page can be a Webseite, so only when the
+  # source says site. TM: 0.
+  - text: 'Webseite'
+    level: hint
+    when: {source: 'site'}
+    note: The de-ch glossary translates "site" as "Website"; a "Webseite" is one page
+
+  # Glossary: email = E-Mail. Not inside placeholders, addresses or code.
+  # TM: 0.
+  - find: '(?<![\p{L}\p{N}_%{@./:-])(?:Email|eMail|E-mail|e-Mail)(?![\p{L}_%}])'
+    level: hint
+    note: The de-ch glossary writes "E-Mail"
+
+  # SG Stilistisches, Abkürzungen: a non-breaking space inside z. B., d. h.
+  # Core always has it (37 strings). TM: 0.
+  - find: '(?<![\p{L}])(?:z\. ?B|d\. ?h|u\. ?a|z\. ?T|u\. ?U|o\. ?Ä)\.(?![\p{L}])'
+    level: hint
+    note: Write the abbreviation with a non-breaking space, as "z. B." and "d. h."
+
+  # SG Rechtschreibung: a non-breaking space between a number and %. Core
+  # has it (5 strings). TM: 0.
+  - find: '(?<![%\p{L}\p{N}])\d+ ?%(?![%\p{L}])'
+    level: hint
+    note: Put a non-breaking space between the number and %, as "40 %"
+
+  # SG Rechtschreibung, Gedankenstrich: the en dash. TM: 0 and 1 (sample
+  # screenplay text kept as in the source).
+  - text: '—'
+    level: hint
+    note: German uses the en dash (–) as Gedankenstrich, not the em dash
+  - find: '[\p{L}\p{N})] - [\p{L}%]'
+    level: hint
+    note: Use the dash (–), not a hyphen
+
+  # The ellipsis: core writes a non-breaking space and the ellipsis character
+  # (70 strings). TM: 0 and 1 (sample poem).
+  - find: '(?<!\.)\.\.\.(?!\.)'
+    level: hint
+    note: Use the ellipsis character after a non-breaking space, as "Wird gesucht …"
+  - find: '(?:[\p{L}\p{N}%]| )…'
+    level: hint
+    note: Put a non-breaking space before the ellipsis, as "Wird gesucht …"
+
+# The full stop goes after the closing guillemet (36 strings, 0 before it).
+sentenceEnd:
+  answers:
+    - text: '»\.$'
+      source: '\.["”]$'
+    - text: '[?!]»$'
+      source: '[?!]["”]$'
+  notEnding: '(\.{3}|…)$'
