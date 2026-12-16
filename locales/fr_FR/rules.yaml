@@ -1,0 +1,161 @@
+# polyglots rules for fr_FR (fr)
+#
+# Draft for the fr_FR locale team to review, not yet confirmed by them.
+# Taken from the team's own sources:
+#   - Recommandations (cited as "Recommandations"):
+#     https://fr.wordpress.org/team/handbook/polyglots/recommandations/
+#   - Les règles typographiques utilisées pour la traduction de WordPress
+#     (cited as "Typographie"):
+#     https://fr.wordpress.org/team/handbook/polyglots/les-regles-typographiques-utilisees-pour-la-traduction-de-wp-en-francais/
+#   - Le glossaire et les erreurs de traduction les plus fréquentes:
+#     https://fr.wordpress.org/team/handbook/polyglots/le-glossaire-et-les-erreurs-de-traduction-les-plus-frequentes/
+#   - The fr glossary on translate.wordpress.org, exported on 2026-12-16:
+#     https://translate.wordpress.org/locale/fr/default/glossary/
+#
+# Every pattern was measured against the 12,172 approved fr strings of wp/dev
+# and wp/dev/admin, exported on 2026-12-16; "TM: N" is how many of them match
+# today, and what those matches are.
+#
+# Check the file with: polyglots rules check --file locales/fr_FR/rules.yaml
+
+schema: 3
+
+# No opt-in rule. The French "&" question is not settled by the sources, and
+# title-case is left to the capitalization text below.
+rules:
+  enable: []
+  disable: []
+
+# Recommandations: "Le « vous » plutôt que le « tu »". TM: vous in 1,044
+# strings, tu in 3.
+formality: formal
+
+register:
+  audit: '- The reader is addressed formally as "vous", never "tu". Buttons and actions use the infinitive ("Enregistrer les modifications"); help text uses the vous imperative ("Cliquez sur…"). Flag literal translations and needless passives. Prefer neutral inclusive wording ("les personnes chargées de l’administration"), then the combined form ("administrateurs et administratrices"); the middle dot (administrateur·ice·s) only where space is very short.'
+  translate: '- Address the reader formally as "vous", never "tu". Use the infinitive for buttons and actions ("Enregistrer les modifications") and the vous imperative for help text ("Cliquez sur…"). Write short, clear, active sentences in the tone of the source; never translate literally. Prefer neutral inclusive wording ("les personnes chargées de l’administration"), then the combined form ("administrateurs et administratrices"); the middle dot only where space is very short.'
+
+capitalization: |
+  - {language} does not copy English capitals: write everything in lower case except the first word of a sentence, proper nouns and acronyms. This also applies to titles, headings, buttons and menu items ("Ajouter une nouvelle page", not "Ajouter une Nouvelle Page").
+  - Capitals keep their accents ("État", "À propos"), except in acronyms.
+  - Days, months and language names are in lower case ("vendredi 25 mars", "en anglais"); people of a country take a capital ("les Français").
+  - WordPress is always written with a capital W and P; lower case only where it cannot be otherwise, as in a URL.
+
+# Key terms from the fr glossary. "Post" is the 2018 team decision linked
+# from the glossary page of the handbook.
+guidance: 'French (France) translation for WordPress. The fr glossary is binding; depart from it only when the context requires it. French typography applies: a non-breaking space before ; : ? ! », after «, before % and units, and as the thousands separator; decimal comma. Use guillemets « … », never "…"; the curly apostrophe ’, never ''; the ellipsis …, never three full stops. Theme and plugin names and URLs are never translated. Keep placeholders, HTML, entities and the spaces around placeholders intact. Mark links to pages in another language ("(en anglais)"). Key terms: plugin = extension; post = publication (generic) or article; Dashboard = Tableau de bord; Settings = Réglages; upload = téléverser (télécharger is download); email = e-mail; log in = se connecter / connexion; username = identifiant; user = utilisateur/utilisatrice or compte; template = modèle; pattern = composition; tag = étiquette (balise for HTML); shortcode = code court; featured image = image mise en avant; sidebar = colonne latérale; attachment = fichier joint; status = état; trash = corbeille; Save = Enregistrer; role = rôle. In sentences, roles take both forms ("l’auteur ou l’autrice"); the slash form (auteur/autrice) is for short labels only.'
+
+# From the approved translations of wp/dev and wp/dev/admin on
+# translate.wordpress.org, exported on 2026-12-16.
+# Every translated date puts the day first, and every translated time uses
+# the 24-hour clock. "g:i a" is not suggested: the approved times disagree
+# ("G\hi", 14h05, in 5 strings; "G \h i", 14 h 05, in 4). The team should
+# choose one.
+dateTime:
+  clock: 24h
+  order: dmy
+  formats:
+    'F j, Y': 'j F Y'
+    'M j, Y': 'j M Y'
+    'M j': 'j M'
+    'n/j/Y': 'j/n/Y'
+
+mistakes: []
+
+patterns:
+  # Typographie: « and » take a non-breaking space inside. TM: 3, all real
+  # ("« collections »" and "« abilities »" with ordinary spaces, "L’«ability »").
+  - find: '«(?![  ]|$)|(?<![  ]|^)»'
+    level: hint
+    note: 'Typographie: put a non-breaking space inside the guillemets, as in « Enregistrer »'
+
+  # Typographie: ; : ? ! take a non-breaking space before them. An ordinary
+  # space there can break the line before the mark. TM: 1, a list of symbols
+  # in the password hint.
+  - find: '\x20[?!;:](?=\s|$|<)'
+    level: hint
+    note: 'Typographie: use a non-breaking space (U+00A0) before ; : ? !, not an ordinary space'
+
+  # Typographie: the same marks with no space at all. Entities such as
+  # "&rsquo;" are left out. TM: 4, all code or samples ("color: red;",
+  # "mailto:", "attachment; filename", a font sample), which is why it only
+  # asks.
+  - find: '(?<!&#?[\p{L}\p{N}]{0,10})[\p{L}\p{N})\]»][?!;:](?=\s|$|<)'
+    level: hint
+    note: 'Typographie: French puts a non-breaking space before ; : ? !, as in "Voulez-vous continuer ?" (not in code)'
+
+  # Guidance: guillemets, not English quotes. TM: 1, a code example
+  # ("my-plugin/my-ability").
+  - find: '[“”]|(?<![=\w])"\p{L}[^"<>=]*\p{L}"(?![\w>])'
+    level: hint
+    note: 'Typographie: French uses guillemets « … », not "…" or “…” (code keeps its own quotes)'
+
+  # Typographie: the curly apostrophe ’ (U+2019), not the straight one and not
+  # the opening quote ‘ (U+2018). TM: 11: a list of English contractions
+  # kept in English, and 10 real ones with ‘ ("s‘est", "l‘extension",
+  # "d‘autres", "n‘est"), against 5,016 curly apostrophes.
+  - find: "\\p{L}['\u2018]\\p{L}"
+    level: hint
+    note: 'Typographie: use the curly apostrophe ’, not the straight one'
+
+  # Typographie: the ellipsis is one character. TM: 1, real ("en cours...").
+  - find: '(?<!\.)\.\.\.(?!\.)'
+    level: hint
+    note: 'Typographie: use the ellipsis character …, not three full stops'
+
+  # Glossary page of the handbook: "Tu dis pas « plugin » !". URLs and file
+  # names are left out. TM: 0.
+  - find: '(?<![\p{L}\p{N}/._-])plugins?(?![\p{L}\p{N}/._-])'
+    ignoreCase: true
+    level: hint
+    note: 'Glossary: plugin is "extension" in French'
+
+  # Glossary: post = publication (generic) or article. TM: 0.
+  - find: '(?<![\p{L}\p{N}/._%-])posts?(?![\p{L}\p{N}/._-])'
+    ignoreCase: true
+    level: hint
+    note: 'Glossary: post is "publication" (the generic term) or "article"'
+
+  # Glossary: email = e-mail. TM: 0 (145 strings write e-mail).
+  - find: '(?<![\p{L}\p{N}@/._%-])(?:e?mails?|courriels?)(?![\p{L}\p{N}@/._-])'
+    ignoreCase: true
+    level: hint
+    note: 'Glossary: email is "e-mail"'
+
+  # Glossary: upload = téléverser; télécharger is download. Only when the
+  # source says upload and not download. TM: 1, "barre de téléchargement"
+  # for a progress bar, which the team may want to look at.
+  - find: 'télécharg'
+    ignoreCase: true
+    level: hint
+    when: {source: 'upload', notSource: 'download'}
+    note: 'Glossary: upload is "téléverser"; "télécharger" is download'
+
+  # Glossary page of the handbook: WordPress with a capital P. URLs are left
+  # out. TM: 0.
+  - find: '(?<![\p{L}\p{N}/._-])Wordpress'
+    level: hint
+    note: 'WordPress is written with a capital W and a capital P'
+
+  # Recommandations: vous, not tu. TM: 3: a line of a poem in a sample
+  # pattern, a list of stop words, and "inutile de vérifier tes e-mails",
+  # which the team may want to look at.
+  - find: '(?<![\p{L}\p{M}''’-])(?:[Tt]u|[Tt]oi|[Tt]on|[Tt]es|[Tt]’)(?![\p{L}\p{M}''’-])'
+    level: hint
+    note: 'Recommandations: the fr team addresses the reader as "vous", not "tu"'
+
+  # Anglicisms. URLs and HTML attributes are left out. TM: 0.
+  - find: '(?<![\p{L}\p{N}/._"''=-])(?:upload|customis|loggu|logu|checker|updat)\p{L}*'
+    ignoreCase: true
+    level: hint
+    note: 'An anglicism; WordPress in French writes téléverser, personnaliser, se connecter, vérifier, mettre à jour'
+
+  # Typographie: days and months in lower case. TM: 1, real
+  # ("1er Janvier 2000").
+  - find: '(?<=[\p{Ll}\p{N},;]\s)(?:Lundi|Mardi|Mercredi|Jeudi|Vendredi|Samedi|Dimanche|Janvier|Février|Mars|Avril|Juin|Juillet|Août|Septembre|Octobre|Novembre|Décembre)(?![\p{L}\p{M}])'
+    level: hint
+    note: 'Typographie: days and months are in lower case, as in "vendredi 25 mars"'
+
+  # Typographie: language names in lower case. TM: 0.
+  - find: '(?<=\s(?:en|l’|le|du|de)\s?)(?:Anglais|Français|Allemand|Espagnol|Italien|Portugais|Néerlandais|Russe|Chinois|Japonais|Arabe)(?![\p{L}\p{M}])'
+    level: hint
+    note: 'Typographie: language names are in lower case, as in "en anglais"'

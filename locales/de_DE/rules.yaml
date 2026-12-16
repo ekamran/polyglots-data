@@ -1,0 +1,144 @@
+# polyglots rules for de_DE (de)
+#
+# Draft for the de_DE locale team to review, not yet confirmed by them.
+# Written from the team's sources:
+#   - Style Guide of the de team handbook (cited as "SG"), last updated
+#     2026-12-14: https://de.wordpress.org/team/handbook/polyglots-team/style-guide/
+#     with its pages Allgemein, Rechtschreibung, Durchkoppeln, Stilistisches
+#     and Titel.
+#   - The de glossary on translate.wordpress.org, which SG puts above every
+#     other rule: https://translate.wordpress.org/locale/de/default/glossary/
+#
+# Each pattern was measured against the 11,749 approved strings of wp/dev and
+# wp/dev/admin (exported on 2026-12-16); "TM: N" is how many of them match.
+# de_DE is the informal (du) locale; de_DE_formal (Sie) is a separate locale.
+#
+# Check the file with: polyglots rules check --file locales/de_DE/rules.yaml
+
+schema: 3
+
+# ampersand: SG Rechtschreibung, "&-Zeichen": German writes "und".
+rules:
+  enable: [ampersand]
+  disable: []
+
+formality: informal
+
+register:
+  audit: '- Reader is addressed with lowercase "du", never "Sie". UI labels and buttons use the infinitive ("Benutzer hinzufügen"); an English imperative stays a du imperative ("Drück F1 …"). Headings use a nominalized verb ("Hinzufügen von Benutzern"). Flag colloquial forms (fürs, nochmal), word-for-word translations, software that "wants" or "knows", and gender stars: product texts use the generic masculine (Benutzer).'
+  translate: '- Use lowercase "du", never "Sie". UI labels and buttons: infinitive ("Benutzer hinzufügen"); English imperative: du imperative ("Drück F1 …"). Headings: nominalized verb ("Hinzufügen von Benutzern"), "About X" = "Informationen zu X", "How to …" = "So …". Short active sentences, never word for word. No colloquial forms (für das, noch einmal), no software with feelings. Generic masculine (Benutzer), no gender star.'
+
+capitalization: |
+  - {language} follows the official German spelling rules (Rat für deutsche Rechtschreibung, 2024): nouns and nominalized words are capitalized, everything else is not. Never copy English Title Case: in a title only the first word and the nouns are capitalized ("Neuen Beitrag erstellen").
+  - The informal address is lowercase: du, dein, dich, dir. "Sie" and "Ihr" are the formal locale's forms.
+  - Keep product, plugin and theme names exactly as written (WordPress, Jetpack, WooCommerce); they are not translated.
+  - A title, heading or label has no full stop at the end, even when the English source has one (SG Titel).
+
+guidance: 'German (Germany) translation for WordPress, informal "du" register. The de glossary has the highest priority, above spelling rules. Translate meaning, not words. Typography: quotation marks „…“; a non-breaking space between a number and % or a unit (40 %), before the dash (–, never — or a hyphen), inside z. B. and d. h., and before the ellipsis character ("Wird gesucht …"), never three full stops; thousands separator is a full stop (1.000.000). Dates: day first, no leading zero (6. Mai 2015, 13.06.2013); 24-hour time; an English "@" in a date becomes a comma. Compounds take hyphens when a part is a product name, abbreviation, letter or digit, or with three or more parts (WordPress-Dashboard, Open-Source-Lizenz). Key terms: site = Website (not Webseite); post = Beitrag; page = Seite; plugin = Plugin; theme = Theme; template = Template; pattern = Vorlage; featured image = Beitragsbild; media library = Mediathek; excerpt = Textauszug; tag = Schlagwort (HTML tag = Tag); user = Benutzer; role = Rolle; account = Konto; log in/out = anmelden/abmelden; upload = hochladen; delete = löschen; email = E-Mail, email address = E-Mail-Adresse; sidebar = Seitenleiste; toolbar = Werkzeugleiste; header/footer = Header/Footer; sorry = leider.'
+
+# From the approved translations of wp/dev and wp/dev/admin on
+# translate.wordpress.org, exported on 2026-12-16. All agree, and match SG
+# Allgemein: the day first with a full stop, 24-hour time ("G:i", no
+# leading zero). Core writes a non-breaking space after "j.".
+dateTime:
+  clock: 24h
+  order: dmy
+  formats:
+    'F j, Y': "j. F Y"
+    'M j, Y': "j. M Y"
+    'M j': "j. M"
+    'n/j/Y': 'j.n.Y'
+    'g:i a': 'G:i'
+
+# Glossary: plugin = Plugin, and SG Durchkoppeln names Plug-in as the
+# Duden form the team does not use. TM: 0.
+mistakes:
+  - wrong: Plug-in
+    right: Plugin
+    note: The de glossary writes "Plugin" (SG Durchkoppeln).
+
+patterns:
+  # SG Allgemein: de_DE says du; Sie belongs to de_DE_formal. Only after a
+  # lowercase letter or a comma, where "Sie" cannot start a sentence. TM: 0.
+  - find: '(?<=[\p{Ll},]\s)(?:Sie|Ihnen|Ihr|Ihre|Ihren|Ihrem|Ihrer|Ihres)(?![\p{L}\p{M}])'
+    level: hint
+    note: de_DE addresses the reader as "du"; "Sie" is the de_DE_formal locale's form
+
+  # SG Allgemein: lowercase du. TM: 0.
+  - find: '(?<=[\p{Ll},]\s)(?:Du|Dich|Dir|Dein|Deine|Deinen|Deinem|Deiner|Deines)(?![\p{L}\p{M}])'
+    level: hint
+    note: The de team writes the informal address in lowercase (du, dein)
+
+  # SG Rechtschreibung, Anführungszeichen. TM: 0 each.
+  - find: '(?<![=\p{L}\p{N}])"[\p{L}%][^"<>=]{0,80}"(?![\p{L}>])'
+    level: hint
+    note: German uses „…“ quotation marks, as in „Entwurf“
+  - text: '”'
+    level: hint
+    note: The German closing quotation mark is “ (as in „Entwurf“), not ”
+
+  # SG Stilistisches, Umgangssprache. TM: 0.
+  - find: '(?<![\p{L}\p{M}])(?:fürs|vorm|drauf|nochmal)(?![\p{L}\p{M}])'
+    ignoreCase: true
+    level: hint
+    note: Colloquial; the de team writes "für das", "vor dem", "darauf", "noch einmal"
+
+  # Glossary: log in = anmelden, log out = abmelden. TM: 0.
+  - find: '(?<![\p{L}])(?:ein|aus)(?:ge)?logg'
+    ignoreCase: true
+    level: hint
+    note: The de glossary writes "anmelden" and "abmelden"
+
+  # Glossary: site = Website. A web page can be a Webseite, so only when the
+  # source says site. TM: 0.
+  - text: 'Webseite'
+    level: hint
+    when: {source: 'site'}
+    note: The de glossary translates "site" as "Website"; a "Webseite" is one page
+
+  # Glossary: email = E-Mail. Not inside placeholders, addresses or code.
+  - find: '(?<![\p{L}\p{N}_%{@./:-])(?:Email|eMail|E-mail|e-Mail)(?![\p{L}_%}])'
+    level: hint
+    note: The de glossary writes "E-Mail"
+
+  # SG Stilistisches, Abkürzungen: a non-breaking space inside z. B., d. h.
+  # Core always has it (37 strings). TM: 0.
+  - find: '(?<![\p{L}])(?:z\. ?B|d\. ?h|u\. ?a|z\. ?T|u\. ?U|o\. ?Ä)\.(?![\p{L}])'
+    level: hint
+    note: Write the abbreviation with a non-breaking space, as "z. B." and "d. h."
+
+  # SG Rechtschreibung, Geschütztes Leerzeichen: a non-breaking space between
+  # a number and %. Core has it (5 strings). TM: 0.
+  - find: '(?<![%\p{L}\p{N}])\d+ ?%(?![%\p{L}])'
+    level: hint
+    note: Put a non-breaking space between the number and %, as "40 %"
+
+  # SG Rechtschreibung, Gedankenstrich: the en dash, with a non-breaking space
+  # before it (41 strings in core). TM: 0, 0 and 3 (all real).
+  - text: '—'
+    level: hint
+    note: German uses the en dash (–) as Gedankenstrich, not the em dash
+  - find: '[\p{L}\p{N})] - [\p{L}%]'
+    level: hint
+    note: Use the dash (–) with a non-breaking space before it, not a hyphen
+  - find: '[^ \s] – '
+    level: hint
+    note: Put a non-breaking space before the dash, as "Wird hochgeladen – %s"
+
+  # The ellipsis: core writes a non-breaking space and the ellipsis character
+  # (66 strings), never three full stops or a glued "…". TM: 0 each.
+  - find: '(?<!\.)\.\.\.(?!\.)'
+    level: hint
+    note: Use the ellipsis character after a non-breaking space, as "Wird gesucht …"
+  - find: '(?:[\p{L}\p{N}%]| )…'
+    level: hint
+    note: Put a non-breaking space before the ellipsis, as "Wird gesucht …"
+
+# German puts the full stop after the closing quotation mark (35 strings).
+sentenceEnd:
+  answers:
+    - text: '“\.$'
+      source: '\.["”]$'
+    - text: '[?!]“$'
+      source: '[?!]["”]$'
+  notEnding: '(\.{3}|…)$'

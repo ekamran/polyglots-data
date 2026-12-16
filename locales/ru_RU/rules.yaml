@@ -1,0 +1,112 @@
+# polyglots rules for ru_RU (ru)
+#
+# Draft for the ru_RU locale team to review, not yet confirmed by them.
+# Written from the team's sources:
+#   - Вниманию переводчиков, the ru team's style guide (cited as "Guide"):
+#     https://ru.wordpress.org/team/handbook/for-translators-attention/
+#   - Начало работы, the ru team's start guide:
+#     https://ru.wordpress.org/team/handbook/translations/
+#   - The ru glossary on translate.wordpress.org (cited as "Glossary"):
+#     https://translate.wordpress.org/locale/ru/default/glossary/
+#
+# Every pattern was measured against the 11,962 approved ru strings of wp/dev
+# and wp/dev/admin, exported on 2026-12-16; "TM: N" is how many of them match
+# today.
+#
+# Check the file with: polyglots rules check --file locales/ru_RU/rules.yaml
+
+schema: 3
+
+formality: formal
+
+register:
+  audit: '- Reader is addressed as lower-case "вы" (Guide: not "ты" and not capital "Вы"). Flag stiff calques of "you must"/"you can" ("вы должны", "вы можете") where a natural phrasing exists ("Вам необходимо…", or no pronoun at all). Flag passive constructions and word order copied from English. Similar strings must use the same wording; reuse the wording core already has for the same string. No slang, smileys or emoji unless the source has them.'
+  translate: '- Address the reader as lower-case "вы", never "ты" or capital "Вы". Avoid "вы должны", "вы можете" and needless pronouns; prefer natural phrasing ("Вам необходимо авторизоваться, чтобы создать новый сайт."). Write active, natural Russian with natural word order, not a word-for-word copy. Translate every word of the sentence, keep agreement correct, and translate similar strings the same way. No slang, smileys or emoji unless the source has them.'
+
+capitalization: |
+  - {language} uses sentence case, never English-style Title Case: capitalize only the first word of titles, headings, buttons, menu items and labels ("Добавить запись", not "Добавить Запись").
+  - Keep capitals for proper nouns, product and brand names and acronyms (WordPress, Gutenberg, URL).
+  - Do not capitalize months, days of the week, languages or nationalities mid-sentence, even when the English source does (январь, понедельник, русский).
+  - The polite pronoun is written in lower case: "вы", "ваш", not "Вы", "Ваш" (Guide).
+
+guidance: 'Russian translation for WordPress. The ru glossary is binding for terms; follow its notes. Names of internet services and products are not translated, not declined and not put in quotes ("имя пользователя Facebook"). Links are not translated unless a Russian version of the page exists; then use that link. The letter "ё" is welcome and encouraged ("ещё", "её", "учётная запись"). Use Russian quotation marks «», nested „…“, and the em dash with spaces ( — ) between words, not a hyphen. Keep placeholders, HTML and entities intact; remove stray entities. Read the Context and Comment fields: some strings are switches (a font "on"/"off" stays "on" or "off", not translated). Key terms: account = учётная запись; category = рубрика (for posts; "категория" for WooCommerce products and other APIs); tag = метка; post = запись; page = страница; dashboard = консоль; settings/options = настройки; upload = загрузить, download = скачать; featured image = изображение записи; permalink = постоянная ссылка; slug = ярлык; excerpt = отрывок; revision = редакция; header = заголовок (site header = заголовок сайта, not "шапка"); sidebar = область виджетов (or боковая панель); custom = произвольный; shortcode = шорткод; template = шаблон; theme = тема; thumbnail = миниатюра; capability = право; role = роль; ability = возможность; column = столбец; content = содержимое.'
+
+# From the approved translations of wp/dev and wp/dev/admin on
+# translate.wordpress.org, exported on 2026-12-16. Every translated time is
+# 24-hour, and every translated date puts the day first. "F j, Y" and
+# "M j, Y" are left out: the approved translations disagree between month
+# names ("j F Y", "j M Y") and numbers ("d.m.Y"). "n/j/Y" is approved as
+# "d/m/Y"; Russian usually writes "d.m.Y", so the team should confirm it.
+dateTime:
+  clock: 24h
+  order: dmy
+  formats:
+    'M j': 'j M'
+    'n/j/Y': 'd/m/Y'
+    'g:i a': 'H:i'
+
+mistakes: []
+
+patterns:
+  # Guide: the reader is "вы", not capital "Вы". Only mid-sentence, where a
+  # capital cannot be the start of a sentence. TM: 2.
+  - find: '(?<=[\p{Ll}\d,;]\s)(?:Вы|Вас|Вам|Вами|Ваш(?:а|е|и|у|ей|его|ему|ем|им|их|ими)?)(?![\p{L}\p{M}])'
+    level: hint
+    note: The ru team writes the polite pronoun in lower case, "вы", "вам", "ваш" (Guide)
+
+  # Guide: never "ты". TM: 0.
+  - find: '(?<![\p{L}\p{M}])(?:ты|тебя|тебе|тобой|тво(?:й|я|ё|е|и|его|ему|ей|ю|ём|ем|им|их|ими))(?![\p{L}\p{M}])'
+    ignoreCase: true
+    level: hint
+    note: The ru team addresses the reader as "вы", not "ты" (Guide)
+
+  # Guide: avoid "вы должны". TM: 6.
+  - find: '(?<![\p{L}\p{M}])вы должны(?![\p{L}\p{M}])'
+    ignoreCase: true
+    level: hint
+    note: The ru team avoids "вы должны"; prefer "Вам необходимо…" or a phrasing
+      without the pronoun (Guide)
+
+  # A Latin letter that looks like a Cyrillic one, inside a Cyrillic word
+  # ("неcовместимом" with a Latin c). Only one letter on each side, so the
+  # expression cannot backtrack. TM: 3 (2 real; the third is a font sample).
+  - find: '\p{Script=Cyrillic}[aceopxyACEHKMOPTXB]|[aceopxyACEHKMOPTXB]\p{Script=Cyrillic}'
+    level: hint
+    note: A Latin letter inside a Russian word, or touching one; type the Cyrillic
+      letter, or add a space
+
+  # Guide and core: Russian quotation marks. Only a straight quote that opens
+  # a Russian word, so code and HTML attributes stay quiet. TM: 20.
+  - find: '(?<![=\\])"(?=\p{Script=Cyrillic})'
+    level: hint
+    note: Russian uses «ёлочки» for quotes, as core does («%s»)
+
+  # Russian typography: a dash between words is the em dash with spaces. TM: 19.
+  - find: '(?<=[\p{L}\d]) - (?=[\p{L}\d])'
+    level: hint
+    when: {notSource: ' - '}
+    note: Use the em dash with spaces ( — ) between words, not a hyphen
+
+  # Guide: "ё" is welcome. Only the two words where "е" is never right as a
+  # separate word. TM: 33.
+  - find: '(?<![\p{L}\p{M}])(?:еще|ее)(?![\p{L}\p{M}])'
+    ignoreCase: true
+    level: hint
+    note: 'The ru team writes "ё", as in "ещё" and "её" (Guide)'
+
+  # Glossary: header = заголовок, not "шапка". TM: 2.
+  - find: '(?<![\p{L}\p{M}])шапк'
+    ignoreCase: true
+    level: hint
+    when: {source: header}
+    note: 'Glossary: header is "заголовок" ("заголовок сайта"), not "шапка"'
+
+  # Typographic characters follow the source. TM: 1 and 3.
+  - find: '(?<!\.)\.\.\.(?!\.)'
+    level: hint
+    when: {source: '…'}
+    note: The source uses the ellipsis character (…); use it too
+  - text: '…'
+    level: hint
+    when: {source: '...'}
+    note: The source uses three full stops; keep them as in the source
