@@ -1,9 +1,20 @@
 # polyglots rules for sv_SE (sv)
 #
-# Draft: written from the WordPress Swedish style guide
-# (https://sv.wordpress.org/team/handbook/stilguide/) and Språkrådet's
-# recommendations by someone who does not review Swedish. Not yet confirmed by
-# the sv_SE locale team. Moved from the polyglots sv pack.
+# Draft, not yet confirmed by the sv_SE locale team. Sources:
+#   - The team's "Style guide for agents" (cited as "SGA" with its section
+#     number), linked from the Polyglots handbook as sv_SE's style guide for
+#     agents: https://wpsv.se/wp-content/uploads/2026/10/wp-swedish-style-mk.txt
+#     It names the sv glossary and the team style guide as normative:
+#     https://translate.wordpress.org/locale/sv/default/glossary/
+#     https://wpsv.se/engagera-dig/stilguide-for-oversattningar/
+#   - The older WordPress Swedish style guide
+#     (https://sv.wordpress.org/team/handbook/stilguide/) and Språkrådet's
+#     recommendations, which the first draft was written from. Moved from the
+#     polyglots sv pack.
+# Where these disagree, SGA wins.
+#
+# Each pattern was measured against the 12,216 approved strings of wp/dev and
+# wp/dev/admin (exported on 2026-12-16); "TM: N" is how many of them match.
 #
 # Only title-case beyond the universal checks. apostrophe, ampersand and
 # number-format are Turkish conventions in rule form; Swedish does none of
@@ -27,21 +38,27 @@ properNouns:
   always: []
   dateOnly: []
 
-# WordPress in Swedish speaks to the reader as "du". The default line asks for
-# a formal register, which reads as an invitation to "ni".
-register: '- Address the reader as "du", as WordPress in {language} does, and do not use "ni" as a polite form. Keep the register neutral and concise, with no slang.'
+# SGA 1: "du" for a single user, "ni" only when the text clearly speaks to
+# several people (core's privacy policy guide does). Modern, friendly, clear
+# and concise; no jargon, slang or overly formal language.
+register: '- Address a single reader as "du", as WordPress in {language} does. Use "ni" only when the text clearly addresses several people, never as a polite form. Write modern, friendly, clear and concise everyday {language}, with no slang, unnecessary jargon or overly formal wording.'
 
 # Added to the review prompt when title-case runs. {language} is replaced with
-# the language name.
+# the language name. SGA 3 and 4 agree with these lines.
 capitalization: |
-  - {language} uses sentence case, not English Title Case. Only the first word and proper nouns are capitalized: "Spara Alla Ändringar" is wrong; "Spara alla ändringar" is right. Brand names (WordPress, WooCommerce) and acronyms keep their own casing.
+  - {language} uses sentence case, not English Title Case, in headings, menu items, labels and similar UI text too. Only the first word and proper nouns are capitalized: "Spara Alla Ändringar" is wrong; "Spara alla ändringar" is right. Brand names (WordPress, WooCommerce) and acronyms keep their own casing.
   - {language} writes the names of languages, nationalities, days of the week and months in lower case (svenska, engelsk, måndag, januari), even where English capitalizes them. A capital on one of those mid-sentence is an English calque.
   - The two kinds of title-case check are not equal evidence. A finding that says the translation "mirrors the English source" means the source itself was Title Case and the translation copied its shape word for word; that is close to proof of an English calque. A finding that only says a word is capitalized mid-string is weaker: check whether the word is a proper noun or a brand before confirming it.
 
+# SGA 1, 2, 3, 5, 6, 7 and 8, shortened.
+guidance: 'Swedish WordPress translation. Translate meaning, not English wording or syntax: keep all source information and add none. Natural Swedish word order, active voice. Rewrite idioms; keep humour only where it works in Swedish, never losing the information. Form compounds, no särskrivning (e-postadress, not e-post adress). Terminology: the sv glossary first, then established core usage; existing translations are evidence, not authority. Do not translate plugin, theme, product or company names; keep their capitalization and write WordPress exactly. Typography: quotation marks ”…” (ASCII quotes only where code needs them); no apostrophe in a genitive; no Oxford comma (röd, grön och blå); decimal comma (3,14); no final full stop on headings, buttons and short labels; avoid semicolons; no spaces around a slash; the ellipsis character …; an en dash with no spaces for ranges (9–15), but keep "från … till" and "mellan … och". Write "procent" in running prose and "10 %" in compact UI; a space between a number and its unit (20 MB). Dates: 3 januari 2013 kl. 20:59, numeric dates YYYY-MM-DD. Developer-facing strings may keep established technical terms. Technical correctness wins over style.'
+
 # From the approved translations of wp/dev and wp/dev/admin on
-# translate.wordpress.org, exported on 2026-12-13.
-# 24-hour time. Dates in words put the day first (j F Y); numeric dates use
-# ISO Y-m-d, which the order check never reports.
+# translate.wordpress.org, exported on 2026-12-13, and SGA 6: day, month,
+# year, 24-hour time. Numeric dates use ISO Y-m-d, which the order check
+# never reports. SGA 6 gives "3 januari 2013 kl. 20:59" as the typical date
+# and time; core writes the "@" formats with "\k\l." the same way (j M Y
+# \k\l. H:i, j F Y \k\l. H:i:s).
 dateTime:
   clock: 24h
   order: dmy
@@ -51,3 +68,62 @@ dateTime:
     'M j': 'j M'
     'n/j/Y': 'Y-m-d'
     'g:i a': 'H:i'
+    'F j, Y g:i a': 'j F Y \k\l. H:i'
+    'M j, Y @ H:i': 'j M Y \k\l. H:i'
+
+patterns:
+  # SGA 5: Swedish quotation marks ”…”, ASCII quotes only where code needs
+  # them. Core writes ”%s” 539 times. TM: 14, all in developer-facing REST
+  # messages around a placeholder name ("%2$s"), where core elsewhere writes
+  # ”%s”.
+  - find: '(?<![=\p{L}\p{N}])"[\p{L}%][^"<>=]{0,80}"(?![\p{L}>])'
+    level: hint
+    note: Swedish uses ”…” quotation marks, as in ”%s”; keep ASCII quotes only where code needs them
+
+  # SGA 5: both Swedish quotation marks are ”. TM: 1 (a “WordPress-evenemang”
+  # in the Community Events help text).
+  - find: '[“„]'
+    level: hint
+    note: Swedish quotation marks are ” at both ends, as in ”utkast”
+
+  # SGA 5: no apostrophe for an ordinary Swedish genitive. TM: 0.
+  - find: '(?<=\p{L})[''’]s(?![\p{L}])'
+    level: hint
+    note: Swedish writes the genitive without an apostrophe (Annas inlägg, not Anna's inlägg)
+
+  # SGA 5: no Oxford comma. Only a list of two single words before the
+  # conjunction, as a comma before "och" can be right between clauses.
+  # TM: 2, both real ("JavaScript, och React"; "synlighet, och publicering").
+  - find: '\p{L}, [\p{L}-]+, (?:och|eller) \p{L}'
+    level: hint
+    note: Swedish has no comma before "och" or "eller" in a list (röd, grön och blå)
+
+  # SGA 5: the ellipsis character. TM: 0.
+  - find: '(?<!\.)\.\.\.(?!\.)'
+    level: hint
+    note: Use the ellipsis character …, not three full stops
+
+  # SGA 5: an en dash with no spaces for a range (9–15). TM: 1 ("%1$d – %2$d
+  # av %3$d"); core writes "Visar 1–10 av 12".
+  - find: '(?:\p{N}|%(?:\d\$)?d) [–-] (?:\p{N}|%(?:\d\$)?d)'
+    level: hint
+    note: A range takes an en dash with no spaces, as "9–15", or "från … till"
+  # A hyphen in a number range. Dates (2013-01-03) do not match. TM: 0.
+  - find: '(?<![\p{N}\-.:/])\d{1,4}-\d{1,4}(?![\p{N}\-])'
+    level: hint
+    note: A range takes an en dash, not a hyphen, as "9–15"
+
+  # SGA 6: a space between a number and its unit, and before % in compact
+  # UI. TM: 0 each. px is left out: core keeps CSS values such as "500px".
+  - find: '(?<![%\p{L}\p{N}$])\d+%(?![%\p{L}\p{N}$])'
+    level: hint
+    note: Put a space between the number and %, as "10 %", or write "procent" in running prose
+  - find: '(?<![\p{L}\p{N}.])\d+(?:KB|MB|GB|TB|kB|km|kg)(?![\p{L}])'
+    level: hint
+    note: Put a space between the number and the unit, as "20 MB"
+
+  # SGA 6: day, month, year with no comma, as "3 januari 2013". TM: 2
+  # ("j F, Y" and "l, j F, Y"), both real.
+  - find: '(?<![\p{L}\\])j F, Y(?![\p{L}])'
+    level: hint
+    note: Swedish writes the date with no comma before the year, as "j F Y" (3 januari 2013)
