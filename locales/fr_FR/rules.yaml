@@ -89,11 +89,18 @@ patterns:
     level: hint
     note: 'Typographie: French uses guillemets « … », not "…" or “…” (code keeps its own quotes)'
 
-  # Typographie: the curly apostrophe ’ (U+2019), not the straight one and not
-  # the opening quote ‘ (U+2018). TM: 11: a list of English contractions
-  # kept in English, and 10 real ones with ‘ ("s‘est", "l‘extension",
-  # "d‘autres", "n‘est"), against 5,016 curly apostrophes.
-  - find: "\\p{L}['\u2018]\\p{L}"
+  # Typographie: the apostrophe is ’ (U+2019), never the opening quote ‘
+  # (U+2018). ‘ between two letters is always wrong in French. TM: 9, all in
+  # wp/dev/admin ("s‘est", "l‘extension", "d‘autres", "n‘est"), confirmed
+  # wrong by the fr_FR GTE on 2026-12-16, against 5,016 curly apostrophes.
+  - find: "(?<=\\p{L})\u2018(?=\\p{L})"
+    replace: '’'
+    level: fix
+    note: 'Typographie: the apostrophe is ’, not the opening quote ‘'
+
+  # Typographie: the curly apostrophe ’, not the straight one. A hint only:
+  # the TM has 11 English contractions kept in English.
+  - find: "\\p{L}'\\p{L}"
     level: hint
     note: 'Typographie: use the curly apostrophe ’, not the straight one'
 
