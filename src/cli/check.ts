@@ -5,7 +5,7 @@ import YAML from 'yaml'
 import { approvalLines } from '../check/approval.js'
 import { changedFiles, isFullSha, showFile } from '../check/git.js'
 import { getFileAtRef, listPrFiles, listReviews } from '../check/github.js'
-import { addedPaths, newPathFindings, newPathsCap } from '../check/new-paths.js'
+import { addedPaths, changedExceptions, exceptions, maintainerLine, newPathFindings, newPathsCap } from '../check/new-paths.js'
 import { diffItems } from '../check/rules-diff.js'
 import { REPO_MAINTAINER, scopeFindings } from '../check/scope.js'
 import { loadRepo, parseLocaleMeta } from '../config/load.js'
@@ -78,18 +78,30 @@ try {
 
   // 3. New paths
   const tmLocales = [...repo.locales.values()].filter((l) => l.tm).map((l) => ({ code: l.code, ...wp.get(l.code)! }))
-  const added: Array<{ path: string; locales: typeof tmLocales }> = []
+  // The repository maintainer's new core paths are not requested; every new
+  // path in a locale's tm.yaml is checked, whoever adds it, so a GTE's list
+  // the maintainer commits is checked too.
+  const added: Array<{ path: string; locales: typeof tmLocales; exceptions?: Map<string, string> }> = []
+  const np: { findings: Finding[]; lines: string[] } = { findings: [], lines: [] }
+  let maintainerCore = 0
   for (const f of files) {
     const m = /^locales\/([^/]+)\/tm\.yaml$/.exec(f)
-    if (f === 'core/tm.yaml') for (const p of addedPaths(showFile(base, f), read(join(root, f)))) added.push({ path: p, locales: tmLocales })
-    else if (m?.[1] && wp.has(m[1])) for (const p of addedPaths(showFile(base, f), read(join(root, f)))) added.push({ path: p, locales: tmLocales.filter((l) => l.code === m[1]) })
+    if (f === 'core/tm.yaml') {
+      const paths = addedPaths(showFile(base, f), read(join(root, f)))
+      if (author === REPO_MAINTAINER) maintainerCore += paths.length
+      else for (const p of paths) added.push({ path: p, locales: tmLocales })
+    } else if (m?.[1] && wp.has(m[1])) {
+      const baseText = showFile(base, f), headText = read(join(root, f))
+      if (author !== REPO_MAINTAINER) for (const p of changedExceptions(baseText, headText)) np.findings.push({ level: 'error', check: 'new-paths', message: `${f}: ${p}: only the repository maintainer sets an exception` })
+      const ex = author === REPO_MAINTAINER ? exceptions(headText) : undefined
+      for (const p of addedPaths(baseText, headText)) added.push({ path: p, locales: tmLocales.filter((l) => l.code === m[1]), ...(ex ? { exceptions: ex } : {}) })
+    }
   }
   const client = createClient()
-  const np: { findings: Finding[]; lines: string[] } = { findings: [], lines: [] }
+  if (maintainerCore) np.lines.push(maintainerLine(maintainerCore))
   const cap = newPathsCap(added.length, author)
   if (cap) np.findings.push(cap)
-  else if (author === REPO_MAINTAINER) np.lines.push(...(await newPathFindings(added.map((a) => a.path), [], client, author)).lines)
-  else for (const a of added) { const r = await newPathFindings([a.path], a.locales, client); np.findings.push(...r.findings); np.lines.push(...r.lines) }
+  else for (const a of added) { const r = await newPathFindings([a.path], a.locales, client, { author, ...(a.exceptions ? { exceptions: a.exceptions } : {}) }); np.findings.push(...r.findings); np.lines.push(...r.lines) }
   sections.push({ title: 'New projects', findings: np.findings, lines: np.lines.length ? np.lines : added.length ? [] : ['No new project.'] })
 
   // 4, 5, 7. Rules

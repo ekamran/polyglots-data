@@ -6,7 +6,8 @@ import type { WpLocales } from '../locales.js'
 import { normalizePath } from '../paths.js'
 import { CoreTmSchema, LocaleMetaSchema, LocaleTmSchema } from './schemas.js'
 
-export interface LocaleProject { path: string; added: string; by: string; reviewed: string }
+/** exception: why the repository maintainer keeps this project under the 90% approved threshold. */
+export interface LocaleProject { path: string; added: string; by: string; reviewed: string; exception?: string }
 export interface Maintainer { wporg: string; github?: string; role: 'Locale Manager' | 'General Translation Editor' }
 export interface LocaleMeta { locale: string; maintainers: Maintainer[]; rules: { status: 'maintained' | 'draft' } }
 export interface LocaleTm { projects: LocaleProject[]; exclude: string[] }

@@ -32,11 +32,11 @@ function client(files: Record<string, Buffer | number>): HttpClient & { calls: s
     },
   }
 }
-const repo = (localePaths: string[] = ['wp-plugins/a/dev-readme']): Repo => ({
+const repo = (localePaths: string[] = ['wp-plugins/a/dev-readme'], exceptions: Record<string, string> = {}): Repo => ({
   root: '/x',
   core: ['wp/dev'],
   locales: new Map([
-    ['tr_TR', { code: 'tr_TR', tm: { projects: localePaths.map((path) => ({ path, added: '2026-10-16', by: 'emre', reviewed: 'r' })), exclude: [] }, meta: { locale: 'tr_TR', maintainers: [{ wporg: 'emre', github: 'emreerkan', role: 'Locale Manager' }], rules: { status: 'maintained' } } }],
+    ['tr_TR', { code: 'tr_TR', tm: { projects: localePaths.map((path) => ({ path, added: '2026-10-16', by: 'emre', reviewed: 'r', ...(exceptions[path] ? { exception: exceptions[path] } : {}) })), exclude: [] }, meta: { locale: 'tr_TR', maintainers: [{ wporg: 'emre', github: 'emreerkan', role: 'Locale Manager' }], rules: { status: 'maintained' } } }],
   ]),
 })
 const first: Previous = { first: true, state: { schema: 1, locales: {} }, units: new Map(), problems: [] }
@@ -65,19 +65,32 @@ describe('runBuild', () => {
     expect(selfCheck(r.assets, r.manifest, r.state, 'data-20261016-030000')).toEqual([])
   })
 
-  it('warns about a locale project under 90% and a project with no units', async () => {
-    const c = client({
-      [apiUrl('wp/dev')]: api(2, undefined, 50), [exportUrl('wp/dev', TR)]: po([['Post', 'Yazı']]),
-      [apiUrl('wp-plugins/a/dev')]: api(2, undefined, 85), [exportUrl('wp-plugins/a/dev', TR)]: po([['Shared', 'Ortak']]),
-      [apiUrl('wp-plugins/a/dev-readme')]: api(2, undefined, 10), [exportUrl('wp-plugins/a/dev-readme', TR)]: po([['Long', 'Uzun']]),
-      [apiUrl('wp-themes/b')]: api(0), [exportUrl('wp-themes/b', TR)]: po([]),
-    })
-    const r = await runBuild(input({ repo: repo(['wp-plugins/a/dev', 'wp-plugins/a/dev-readme', 'wp-themes/b']) }), c)
+  const underFiles = (percent: number) => ({
+    [apiUrl('wp/dev')]: api(2, undefined, 50), [exportUrl('wp/dev', TR)]: po([['Post', 'Yazı']]),
+    [apiUrl('wp-plugins/a/dev')]: api(2, undefined, percent), [exportUrl('wp-plugins/a/dev', TR)]: po([['Shared', 'Ortak']]),
+    [apiUrl('wp-plugins/a/dev-readme')]: api(2, undefined, 10), [exportUrl('wp-plugins/a/dev-readme', TR)]: po([['Long', 'Uzun']]),
+    [apiUrl('wp-themes/b')]: api(0), [exportUrl('wp-themes/b', TR)]: po([]),
+  })
+
+  it('turns a new locale project under 90% red; core and readmes have no threshold', async () => {
+    const r = await runBuild(input({ repo: repo(['wp-plugins/a/dev', 'wp-plugins/a/dev-readme', 'wp-themes/b']) }), client(underFiles(85)))
+    expect(r.red).toEqual(['tr_TR wp-plugins/a/dev: 85% translated, under the 90% a TM project needs (new project; set an exception if this is on purpose)'])
+    expect(r.warnings).toEqual(['tr_TR wp-themes/b: no units'])
+  })
+
+  it('only warns about a locale project that fell under 90% after it was added', async () => {
+    const paths = ['wp-plugins/a/dev', 'wp-plugins/a/dev-readme']
+    const r1 = await runBuild(input({ repo: repo(paths) }), client(underFiles(95)))
+    expect(r1.red).toEqual([])
+    const r2 = await runBuild(input({ repo: repo(paths), previous: previousFrom(r1), force: true }), client(underFiles(85)))
+    expect(r2.red).toEqual([])
+    expect(r2.warnings).toEqual(['tr_TR wp-plugins/a/dev: 85% translated, under the 90% a TM project needs'])
+  })
+
+  it('says nothing about a locale project under 90% with an exception', async () => {
+    const r = await runBuild(input({ repo: repo(['wp-plugins/a/dev'], { 'wp-plugins/a/dev': 'stable is worse' }) }), client(underFiles(85)))
     expect(r.red).toEqual([])
-    expect(r.warnings).toEqual([
-      'tr_TR wp-plugins/a/dev: 85% translated, under the 90% a TM project needs', // core and readmes have no threshold
-      'tr_TR wp-themes/b: no units',
-    ])
+    expect(r.warnings).toEqual([])
   })
 
   it('second run with an unchanged API downloads nothing and does not publish', async () => {

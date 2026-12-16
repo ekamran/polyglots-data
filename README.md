@@ -131,6 +131,10 @@ Other commands:
   of one locale into `dist/smoke/`, one request at a time. Use it sparingly.
 - `npm run update-locales` refreshes `data/wp-locales.json` from
   translate.wordpress.org (one request).
+- `npm run check-paths` checks the paths the working tree adds to
+  `locales/*/tm.yaml` against the merge base with `origin/main` (or
+  `-- --base <ref>`), as PR CI does, one request per path. Run it before you
+  commit a TM list.
 - `npm run build` and `npm run check` are run by the workflows; see
   `.github/workflows/` for their arguments.
 

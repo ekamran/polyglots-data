@@ -6,7 +6,7 @@ const text = z.string().trim().min(1)
 export const CoreTmSchema = z.object({ projects: z.array(z.object({ path: z.string() }).strict()) }).strict()
 
 export const LocaleTmSchema = z.object({
-  projects: z.array(z.object({ path: z.string(), added: date, by: text, reviewed: text }).strict()).default([]),
+  projects: z.array(z.object({ path: z.string(), added: date, by: text, reviewed: text, exception: text.optional() }).strict()).default([]),
   exclude: z.array(z.string()).default([]),
 }).strict()
 

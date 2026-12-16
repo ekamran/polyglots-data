@@ -80,14 +80,18 @@ async function buildLocale(c: Ctx, l: LocaleData, loc: WpLocale): Promise<{ entr
   const projectsState: Record<string, CachedProject> = {}
 
   const own = new Set(l.tm!.projects.map((p) => p.path))
+  const exceptionOf = new Map(l.tm!.projects.flatMap((p) => (p.exception ? [[p.path, p.exception] as const] : [])))
   for (const path of resolveProjects(input.repo.core, l.tm!)) {
     const cached = prevState?.projects[path]
     const lastUnits = previous.units.get(l.code)?.get(path)
     const sets = c.api.get(path)
     const set = sets ? findSet(sets, loc) : undefined
-    // Core projects and readmes have no threshold; the locale's own projects were added at 90% or more.
-    if (set && own.has(path) && !isLongText(path) && set.percent < MIN_PERCENT) {
-      c.warnings.push(`${l.code} ${path}: ${set.percent}% translated, under the ${MIN_PERCENT}% a TM project needs`)
+    // Core projects and readmes have no threshold; the locale's own projects need 90% or more, unless
+    // the repository maintainer gave an exception. A project new since the last build is red, as PR CI
+    // would have refused it: a direct push to main gets no PR check. One that fell under it later warns.
+    if (set && own.has(path) && !isLongText(path) && set.percent < MIN_PERCENT && !exceptionOf.has(path)) {
+      const isNew = !prevState?.projects[path]
+      ;(isNew ? c.red : c.warnings).push(`${l.code} ${path}: ${set.percent}% translated, under the ${MIN_PERCENT}% a TM project needs${isNew ? ' (new project; set an exception if this is on purpose)' : ''}`)
     }
     if (cached && lastUnits && sets && set && !needsDownload(cached, set, nowMs, input.force)) {
       kept.push({ path, units: lastUnits.units, built: lastUnits.built })

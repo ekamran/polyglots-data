@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addedPaths, newPathFindings, newPathsCap } from '../src/check/new-paths.js'
+import { addedPaths, changedExceptions, exceptions, newPathFindings, newPathsCap } from '../src/check/new-paths.js'
 import type { HttpClient } from '../src/wporg/client.js'
 import { apiUrl } from '../src/wporg/urls.js'
 
@@ -32,12 +32,29 @@ describe('new paths', () => {
     const r = await newPathFindings(paths, tr, client({}))
     expect(r.findings).toEqual([{ level: 'error', check: 'new-paths', message: '21 new paths; at most 20 per pull request, split it' }])
   })
-  it('sends no request for the repository maintainer, whatever the count', async () => {
+  it('checks the repository maintainer\'s paths too, without the cap', async () => {
     const paths = Array.from({ length: 21 }, (_, i) => `wp-plugins/p${i}/dev`)
-    const none: HttpClient = { async get(u) { throw new Error(`unexpected request: ${u}`) } }
-    const r = await newPathFindings(paths, tr, none, 'emreerkan')
-    expect(r.findings).toEqual([])
-    expect(r.lines).toEqual(['21 new paths, not checked on translate.wordpress.org: the repository maintainer checks them'])
+    const files = Object.fromEntries(paths.map((p) => [apiUrl(p), sets(95, 100)]))
+    files[apiUrl('wp-plugins/p0/dev')] = sets(50, 100)
+    const r = await newPathFindings(paths, tr, client(files), { author: 'emreerkan' })
+    expect(r.findings.map((f) => f.message)).toEqual(['wp-plugins/p0/dev, tr_TR: 50% approved, at least 90% is needed'])
+    expect(r.lines).toHaveLength(21)
+  })
+  it('lets a path with an exception through under 90%, and says why', async () => {
+    const r = await newPathFindings(['wp-plugins/low/dev', 'wp-plugins/gone/dev'], tr, client({ [apiUrl('wp-plugins/low/dev')]: sets(50, 100) }), {
+      exceptions: new Map([['wp-plugins/low/dev', 'stable is worse'], ['wp-plugins/gone/dev', 'x']]),
+    })
+    expect(r.lines).toEqual(['wp-plugins/low/dev, tr_TR: 50 approved of 100 (50%), under 90% by exception: stable is worse'])
+    // An exception covers the percentage only: a missing project is still an error.
+    expect(r.findings.map((f) => f.message)).toEqual(['wp-plugins/gone/dev: not found on translate.wordpress.org (HTTP 404)'])
+  })
+  it('reads exceptions and the ones a change sets', () => {
+    const y = (why?: string) => `projects:\n  - path: a/dev\n    added: 2026-10-16\n    by: emre\n    reviewed: r\n${why ? `    exception: ${why}\n` : ''}  - path: b/dev\n    added: 2026-10-16\n    by: emre\n    reviewed: r\n`
+    expect(exceptions(y('on purpose'))).toEqual(new Map([['a/dev', 'on purpose']]))
+    expect(changedExceptions(y(), y('on purpose'))).toEqual(['a/dev'])
+    expect(changedExceptions(y('on purpose'), y('on purpose'))).toEqual([])
+    expect(changedExceptions(y('old'), y('new'))).toEqual(['a/dev'])
+    expect(changedExceptions(y('on purpose'), y())).toEqual([])
   })
   it('caps everyone but the repository maintainer', () => {
     expect(newPathsCap(20, 'someone')).toBeUndefined()

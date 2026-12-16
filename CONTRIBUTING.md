@@ -102,6 +102,17 @@ A project may be added when all of these are true:
   Readme projects (`dev-readme`, `stable-readme`) have no such threshold.
 - Its translation is not bulk machine translation that nobody reviewed.
 
+The repository maintainer may keep a project under 90% on purpose with an
+`exception` that says why. CI refuses an `exception` from anyone else.
+
+```yaml
+  - path: wp-plugins/example/dev
+    added: 2026-12-16
+    by: your-wporg-username
+    reviewed: Reviewed by the es_ES team.
+    exception: The stable branch is further behind; dev is the better TM.
+```
+
 ### Removing a project
 
 Any locale maintainer may remove a project. Say why in the pull request. A
@@ -152,8 +163,15 @@ If your rule needs something these limits do not allow, open an issue first.
 On every pull request:
 
 - Every YAML file parses, and unknown keys are errors.
-- Every project path exists on translate.wordpress.org and has approved
-  strings for the locale. CI reports the count in its summary.
+- Every new project path exists on translate.wordpress.org and has approved
+  strings for the locale, and a new path in a locale's `tm.yaml` is at least
+  90% approved unless it is a readme or has an `exception`. CI reports the
+  counts in its summary. This applies to the repository maintainer's pull
+  requests too; only their new core paths are not requested.
+
+The build also turns red when a locale's project that is new since the last
+build is under 90% with no `exception`, so a direct push to `main` is checked
+as well. A project that falls under 90% later only gives a warning.
 - The rules file is valid for polyglots and meets the safety limits above.
 - The pull request changes only one locale's folder. The repository
   maintainer may change several.
