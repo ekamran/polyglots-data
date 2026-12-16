@@ -1,0 +1,158 @@
+# polyglots rules for es_CO (es-co)
+#
+# Draft for the es_CO locale team to review, not yet confirmed by them.
+# Written from the team's sources:
+#   - Guía de traductores (es_CO Español de Colombia) (cited as "Guía"):
+#     https://es-co.wordpress.org/participa/traducciones/guia-de-traductores-es_co-espanol-de-colombia/
+#   - Traducciones (start guide):
+#     https://es-co.wordpress.org/participa/traducciones/
+#   - The es-co glossary on translate.wordpress.org (cited as "glossary"); its
+#     "No utilizar" notes are binding:
+#     https://translate.wordpress.org/locale/es-co/default/glossary/
+#     The Guía also names the es core glossary as the base for all terms.
+#   - RAE orthography where the Guía is silent (cited as RAE).
+#
+# Each pattern was measured against the 11,960 approved strings of wp/dev and
+# wp/dev/admin (exported on 2026-12-16); "TM: N" is how many of them match.
+# es_CO core shares most of its strings with es_MX, and both were seeded
+# from es_ES, so many hits below are leftovers the Guía already rejects.
+#
+# Check the file with: polyglots rules check --file locales/es_CO/rules.yaml
+
+schema: 3
+
+rules:
+  enable: []
+  disable: []
+
+formality: informal
+
+register:
+  audit: '- Reader is addressed informally as singular "tú", never "usted" (Guía). Never use "vosotros" forms: the plural is "ustedes". WordPress speaks in first person singular ("Lo siento"). Buttons and menus use the infinitive ("Guardar cambios"); calls to action use the tú imperative ("Descarga WordPress"). Translations follow context, not the words: "Page Management Documentation" is "Documentación de la gestión de páginas". Flag literal or machine-translated wording.'
+  translate: '- Use singular informal "tú", never "usted", never "vosotros" (plural is "ustedes"). Write as WordPress speaking in first person singular ("Lo siento, no he podido..."). Buttons, menus and commands use the infinitive ("Guardar cambios"); invitations use the tú imperative ("Descarga WordPress"). Translate by context, not word for word, and prefer a Spanish word for a concept over an English one.'
+
+capitalization: |
+  - {language} uses sentence case, never English-style Title Case: capitalize only the first word of titles, headings, buttons, menu items and labels ("Subir archivo", not "Subir Archivo").
+  - A system element is capitalized only on its first word.
+  - Keep capitals for proper nouns, product and brand names and acronyms (WordPress, Jetpack, RSS, URL).
+  - Do not capitalize days, months, languages or nationalities, even when the English source does (lunes, enero, español).
+
+guidance: 'Spanish (Colombia) translation for WordPress. Follow the es-co glossary; its "No utilizar" notes are binding. Theme and plugin names are never translated ("Contact Form 7" stays). Every "blog" that means the site is "sitio", except a real blog ("Importar un blog de Blogger"). Always use Spanish quotation marks «», and always the opening marks ¿ and ¡. Keep placeholders, HTML and entities intact. Key terms: Dashboard = Escritorio (not Tablero); site = sitio (not sitio web or página web); post = entrada, publicación or contenido by context; post type = tipo de contenido; add = añadir (not agregar); upload = subir (not cargar), noun subida (not carga); log in = acceder; log out = salir; settings = ajustes (not opciones); options = opciones (not ajustes); manage = gestionar (not administrar); management = gestión; role = perfil; sorry = lo siento (not lo sentimos); invalid = no válido (not inválido); email = correo electrónico (not email or e-mail); nickname = alias; privacy = privacidad; header = cabecera; footer = pie de página; layout = diseño; review = reseña; template = plantilla; theme = tema; click = clic. Plugin, widget, shortcode, slug, feed and cookie stay in English.'
+
+# From the approved translations of wp/dev and wp/dev/admin on
+# translate.wordpress.org, exported on 2026-12-16; the Guía has no date
+# rule. Only the formats every translation agrees on. "F j, Y" is split
+# ("j \d\e F \d\e Y" once, "j F, Y" twice) and "M j, Y" too ("j/M/Y",
+# "M j, Y"), so neither is listed. No clock: "g:i a" stays 12-hour in
+# three formats and is "H:i" in seven.
+dateTime:
+  order: dmy
+  formats:
+    'M j': 'j M'
+    'n/j/Y': 'd/m/Y'
+
+mistakes: []
+
+patterns:
+  # Guía: tú, not usted. TM: 1 ("usted ha utilizado su espacio").
+  - find: '(?<![\p{L}\p{M}])(?:[Uu]sted|Ud\.)(?![\p{L}\p{M}])'
+    level: hint
+    note: The es_CO team addresses the reader as tú, not usted
+  # Guía: tú. A formal imperative at the start of a sentence, only forms that
+  # cannot be the tú imperative. TM: 16, all real ("Cree una contraseña",
+  # "Seleccione una superposición").
+  - find: '(?:^|[.:!?]\s+|[¡¿>]\s*)(?:Haga|Introduzca|Seleccione|Pulse|Escriba|Elija|Asegúrese|Inténtelo|Compruebe|Póngase|Contacte|Utilice|Actualice|Ingrese|Vuelva a intentarlo|Espere|Revise|Cree|Añada|Agregue|Guarde|Visite|Copie|Pegue|Instale|Disculpe|Tenga en cuenta)(?![\p{L}\p{M}])'
+    level: hint
+    note: The es_CO team addresses the reader as tú; write "Haz", "Selecciona",
+      "Añade", "Ten en cuenta"
+
+  # Colombian Spanish has no vosotros. TM: 1 ("habéis instalado").
+  - find: '(?<![\p{L}\p{M}])(?:vosotr[oa]s|vuestr[oa]s?|podéis|tenéis|habéis|queréis|sois|estáis|hacéis|necesitáis|debéis|tendréis|podréis)(?![\p{L}\p{M}])'
+    ignoreCase: true
+    level: hint
+    note: Colombian Spanish has no vosotros; the plural "you" is ustedes
+      ("han instalado", "pueden")
+
+  # RAE. A question opens with ¿, an exclamation with ¡. TM: 0 and 1 (real:
+  # "desde la versión %2$s!").
+  - find: '^(?![\s\S]*¿)[\s\S]*\p{L}\?(?=\s|$|<|"|»)'
+    level: hint
+    note: Spanish opens a question with "¿", as in "¿Quieres borrarlo?"
+  - find: '^(?![\s\S]*¡)[\s\S]*\p{L}!(?=\s|$|<|"|»)'
+    level: hint
+    note: Spanish opens an exclamation with "¡", as in "¡Listo!"
+
+  # Guía: "Siempre usamos comillas españolas («»)". TM: 17.
+  - find: '[“”]'
+    level: hint
+    note: The es_CO team always uses the Spanish quotation marks «…»
+
+  # Glossary: sorry = lo siento, "No utilizar: Lo sentimos". A pattern, so
+  # the source can be read: "we" can make it right. TM: 12.
+  - find: 'lo sentimos'
+    ignoreCase: true
+    level: hint
+    when: {notSource: 'we '}
+    note: The es-co glossary writes "Lo siento"; "Lo sentimos" only when the
+      source says "we"
+
+  # Glossary: add = añadir, "No traducir como agregar". TM: 44.
+  - find: '(?<![\p{L}\p{M}])agreg(?:ar|a|ue|ando|ad[oa]s?)(?![\p{L}\p{M}])'
+    ignoreCase: true
+    level: hint
+    when: {source: 'add'}
+    note: The es-co glossary writes "añadir" for "add", not "agregar"
+
+  # Glossary: upload = subir, "No utilizar: Cargar". TM: 12.
+  - find: '(?<![\p{L}\p{M}])carg(?:ar|a|ando|ad[oa]s?|ue)(?![\p{L}\p{M}])'
+    ignoreCase: true
+    level: hint
+    when: {source: 'upload'}
+    note: The es-co glossary writes "subir" (noun "subida") for "upload", not
+      "cargar"
+
+  # Glossary: role = perfil. Not inside a URL or a slug. TM: 8.
+  - find: '(?<![\p{L}\p{M}/_-])rol(?:es)?(?![\p{L}\p{M}/_-])'
+    ignoreCase: true
+    level: hint
+    when: {source: 'role'}
+    note: The es-co glossary writes "perfil" for "role"
+
+  # Glossary: manage = gestionar, "No utilizar: Administrar". TM: 9.
+  - find: '(?<![\p{L}\p{M}])administr(?:ar|a|ando|ación)(?![\p{L}\p{M}])'
+    ignoreCase: true
+    level: hint
+    when: {source: 'manag'}
+    note: The es-co glossary writes "gestionar" and "gestión", not "administrar"
+
+  # Glossary: site = sitio, not "sitio web" or "página web". TM: 4.
+  - find: '(?:sitio|página) web'
+    ignoreCase: true
+    level: hint
+    when: {notSource: web}
+    note: The es-co glossary translates "site" as "sitio", not "sitio web" or
+      "página web"
+
+  # Glossary: settings = ajustes, "No utilizar: Opciones". Not when the
+  # source also says option. TM: 6.
+  - find: '(?<![\p{L}\p{M}])opciones(?![\p{L}\p{M}])'
+    ignoreCase: true
+    level: hint
+    when: {source: 'settings', notSource: 'option'}
+    note: The es-co glossary translates "settings" as "ajustes", not "opciones"
+
+  # Glossary: invalid = no válido, "No utilizar: Inválido". TM: 3.
+  - find: '(?<![\p{L}\p{M}])inválid[oa]s?(?![\p{L}\p{M}])'
+    ignoreCase: true
+    level: hint
+    note: The es-co glossary writes "no válido", not "inválido"
+
+# Spanish puts the full stop after the closing quotation mark. TM: 0
+# strings end on a quotation.
+sentenceEnd:
+  answers:
+    - text: '»\.$'
+      source: '\.["”]$'
+    - text: '[?!]»$'
+      source: '[?!]["”]$'
+  notEnding: '(\.{3}|…)$'

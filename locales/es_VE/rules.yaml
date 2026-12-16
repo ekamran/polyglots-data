@@ -1,0 +1,159 @@
+# polyglots rules for es_VE (es-ve)
+#
+# Draft for the es_VE locale team to review, not yet confirmed by them.
+# Written from the team's sources:
+#   - Guía de estilo para español de Venezuela (cited as "Guía"), itself
+#     marked as a draft by the team:
+#     https://ve.wordpress.org/colabora/traducciones/guia-de-estilo/
+#   - The es-ve glossary on translate.wordpress.org (cited as "glossary"),
+#     about 440 entries; its "No traducir como" notes are binding:
+#     https://translate.wordpress.org/locale/es-ve/default/glossary/
+#   - RAE orthography where the Guía is silent (cited as RAE).
+# The Polyglots handbook lists no separate start guide for es_VE.
+#
+# Each pattern was measured against the 8,516 approved strings of wp/dev and
+# wp/dev/admin (exported on 2026-12-16); "TM: N" is how many of them match.
+# es_VE core was seeded from es_ES, so some hits are es_ES forms (ordenador,
+# vídeo, icono) the glossary rejects.
+#
+# Check the file with: polyglots rules check --file locales/es_VE/rules.yaml
+
+schema: 3
+
+rules:
+  enable: []
+  disable: []
+
+formality: informal
+
+register:
+  audit: '- Reader is addressed informally as singular "tú", never "usted" (Guía), and never with voseo ("vos", "tenés"). Never use "vosotros" forms: the plural is "ustedes". WordPress speaks in first person singular ("Lo siento"). Buttons and menus use the infinitive ("Guardar cambios"); calls to action use the tú imperative ("Descarga WordPress"). Flag literal calques ("siéntete libre" for "feel free" is "no dudes") and omitted words or phrases.'
+  translate: '- Use singular informal "tú", never "usted", never voseo ("vos", "tenés"), never "vosotros" (plural is "ustedes"). Write as WordPress speaking in first person singular ("Lo siento, no he podido..."). Buttons, menus and commands use the infinitive ("Guardar cambios"); invitations use the tú imperative ("Descarga WordPress"). Translate every word and phrase of the source; sound natural, not literal ("feel free" is "no dudes").'
+
+capitalization: |
+  - {language} uses sentence case, never English-style Title Case: capitalize only the first word of titles, headings, buttons, menu items and labels ("Lista de usuarios", not "Lista De Usuarios").
+  - If the source starts with a capital letter, the translation does too.
+  - Keep capitals for proper nouns, product and brand names and acronyms (WordPress, Jetpack, RSS, URL).
+  - Do not capitalize days, months, languages or nationalities, even when the English source does (lunes, enero, español).
+
+guidance: 'Spanish (Venezuela) translation for WordPress. Follow the es-ve glossary; its "No traducir como" notes are binding. Theme and plugin names are never translated. Quotation marks are the Spanish «…», never English quotes, single quotes or apostrophes: Haz clic en «Instalar ahora». Always use the opening marks ¿ and ¡. Numbers use a full stop for thousands and a comma for decimals (1.000,50). Keep placeholders, HTML and entities intact. Sample quotations may be replaced with ones by Venezuelan writers. Key terms: Dashboard = Escritorio (not tablero); site = sitio (not sitio web or página web); post = entrada or publicación by context; add = añadir (not agregar); upload = subir (not cargar), noun subida (not carga); log in = acceder; log out = salir; settings = ajustes (not opciones); options = opciones (not ajustes); manage = gestionar (not administrar); role = perfil (not rol); sorry = lo siento (not lo sentimos); remove = quitar, eliminar only for a real deletion; computer = computador or computadora (not ordenador); icon = ícono; video = video (no accent); email = correo electrónico; enabled = activado (not habilitado); encrypt = cifrar (not encriptar); expired = caducado (not expirado); authenticate = identificar (not autenticar). Plugin, widget, shortcode, slug, feed and cookie stay in English.'
+
+# From the approved translations of wp/dev and wp/dev/admin on
+# translate.wordpress.org, exported on 2026-12-16. Only the formats every
+# translation agrees on: "F j, Y" is "j \d\e F \d\e Y" in all three, as in the
+# glossary's own date entry. "M j, Y" is split ("j/M/Y", "j M Y"), so it is
+# not listed. No clock: the TM writes "H:i" for most times, but keeps
+# "g:i a" in the post schedule, and the glossary spells am and pm "a. m."
+# and "p. m.", which is 12-hour time.
+dateTime:
+  order: dmy
+  formats:
+    'F j, Y': 'j \d\e F \d\e Y'
+    'M j': 'j M'
+    'n/j/Y': 'd/m/Y'
+
+mistakes: []
+
+patterns:
+  # Guía: tú, not usted. TM: 0.
+  - find: '(?<![\p{L}\p{M}])(?:[Uu]sted|Ud\.)(?![\p{L}\p{M}])'
+    level: hint
+    note: The es_VE team addresses the reader as tú, not usted
+
+  # Venezuelan Spanish has no vosotros. TM: 1 ("habéis instalado").
+  - find: '(?<![\p{L}\p{M}])(?:vosotr[oa]s|vuestr[oa]s?|podéis|tenéis|habéis|queréis|sois|estáis|hacéis|necesitáis|debéis|tendréis|podréis)(?![\p{L}\p{M}])'
+    ignoreCase: true
+    level: hint
+    note: Venezuelan Spanish has no vosotros; the plural "you" is ustedes
+      ("han instalado", "pueden")
+
+  # Guía: "En ningún caso es permitido el uso del voseo". TM: 0.
+  - find: '(?<![\p{L}\p{M}])(?:vos|tenés|podés|querés|sabés|hacé)(?![\p{L}\p{M}])'
+    level: hint
+    note: The es_VE team never uses voseo; write "tú", "tienes", "puedes"
+
+  # RAE. A question opens with ¿, an exclamation with ¡. TM: 0 and 0.
+  - find: '^(?![\s\S]*¿)[\s\S]*\p{L}\?(?=\s|$|<|"|»)'
+    level: hint
+    note: Spanish opens a question with "¿", as in "¿Quieres borrarlo?"
+  - find: '^(?![\s\S]*¡)[\s\S]*\p{L}!(?=\s|$|<|"|»)'
+    level: hint
+    note: Spanish opens an exclamation with "¡", as in "¡Listo!"
+
+  # Guía: Spanish quotation marks, never English ones. TM: 0.
+  - find: '[“”]'
+    level: hint
+    note: The es_VE team uses the Spanish quotation marks «…», as in Haz clic
+      en «Instalar ahora»
+
+  # Glossary: sorry = lo siento, "No traducir como: Lo sentimos". A pattern,
+  # so the source can be read: "we" can make it right. TM: 1.
+  - find: 'lo sentimos'
+    ignoreCase: true
+    level: hint
+    when: {notSource: 'we '}
+    note: The es-ve glossary writes "Lo siento"; "Lo sentimos" only when the
+      source says "we"
+
+  # Glossary: role = perfil, "No traducir como rol". Not inside a URL or a
+  # slug. TM: 1.
+  - find: '(?<![\p{L}\p{M}/_-])rol(?:es)?(?![\p{L}\p{M}/_-])'
+    ignoreCase: true
+    level: hint
+    when: {source: 'role'}
+    note: The es-ve glossary writes "perfil" for "role", not "rol"
+
+  # Glossary: manage = gestionar, "No traducir como administrar". TM: 4
+  # ("Administrar audio", "Administrar imágenes").
+  - find: '(?<![\p{L}\p{M}])administr(?:ar|a|ando|ación)(?![\p{L}\p{M}])'
+    ignoreCase: true
+    level: hint
+    when: {source: 'manag'}
+    note: The es-ve glossary writes "gestionar" and "gestión", not "administrar"
+
+  # Glossary: settings = ajustes, "No traducir como opciones". Not when the
+  # source also says option. TM: 5.
+  - find: '(?<![\p{L}\p{M}])opciones(?![\p{L}\p{M}])'
+    ignoreCase: true
+    level: hint
+    when: {source: 'settings', notSource: 'option'}
+    note: The es-ve glossary translates "settings" as "ajustes", not "opciones"
+
+  # Glossary: computer = computador/computadora, "No traducir como
+  # ordenador". TM: 10.
+  - find: '(?<![\p{L}\p{M}])ordenador(?:es)?(?![\p{L}\p{M}])'
+    ignoreCase: true
+    level: hint
+    note: The es-ve glossary writes "computador" or "computadora", not
+      "ordenador"
+
+  # Glossary: video = video, "No lleva tilde". TM: 11.
+  - find: '(?<![\p{L}\p{M}/_-])vídeos?(?![\p{L}\p{M}])'
+    ignoreCase: true
+    level: hint
+    note: The es-ve glossary writes "video", without an accent
+
+  # Glossary: icon = ícono, "Lleva tilde". Not inside a URL, a class or a
+  # file name. TM: 19.
+  - find: '(?<![\p{L}\p{M}/_.-])iconos?(?![\p{L}\p{M}])'
+    ignoreCase: true
+    level: hint
+    note: The es-ve glossary writes "ícono", with an accent
+
+  # Glossary "No traducir como" entries: autenticar, encriptar, expirado,
+  # habilitado. TM: 1 ("Claves de autentificación").
+  - find: '(?<![\p{L}\p{M}])(?:autentic|autentific|encript|expir|habilit)\p{L}*'
+    ignoreCase: true
+    level: hint
+    note: The es-ve glossary writes "identificar", "cifrar", "caducado" and
+      "activado" instead
+
+# Spanish puts the full stop after the closing quotation mark. TM: 0
+# strings end on a quotation.
+sentenceEnd:
+  answers:
+    - text: '»\.$'
+      source: '\.["”]$'
+    - text: '[?!]»$'
+      source: '[?!]["”]$'
+  notEnding: '(\.{3}|…)$'

@@ -1,0 +1,126 @@
+# polyglots rules for es_MX (es-mx)
+#
+# Draft for the es_MX locale team to review, not yet confirmed by them.
+# Written from the team's sources:
+#   - Guía de estilos of the es_MX team handbook (cited as "Guía"), last
+#     updated 2026-10-01:
+#     https://es-mx.wordpress.org/team/handbook/traducciones/guia-de-estilos/
+#   - Primeros pasos (start guide):
+#     https://es-mx.wordpress.org/team/handbook/traducciones/primeros-pasos/
+#   - The es-mx glossary on translate.wordpress.org (cited as "glossary"):
+#     https://translate.wordpress.org/locale/es-mx/default/glossary/
+#   - RAE orthography where the Guía is silent (cited as RAE).
+#
+# Each pattern was measured against the 11,959 approved strings of wp/dev and
+# wp/dev/admin (exported on 2026-12-16); "TM: N" is how many of them match.
+# Most of es_MX core was seeded from es_ES, so the TM still holds es_ES
+# forms (ordenador, vídeo, «») that the Guía and the glossary reject.
+#
+# Check the file with: polyglots rules check --file locales/es_MX/rules.yaml
+
+schema: 3
+
+rules:
+  enable: []
+  disable: []
+
+formality: informal
+
+register:
+  audit: '- Reader is addressed informally as singular "tú", never "usted" (Guía), and never with voseo ("vos", "tenés"). Never use "vosotros" forms: Mexican Spanish uses "ustedes" for the plural. Buttons and menus use the infinitive ("Guardar cambios"); calls to action use the tú imperative ("Descarga WordPress"). Flag stiff, word-for-word calques and omitted words or phrases.'
+  translate: '- Use singular informal "tú", never "usted", never voseo ("vos", "tenés"), never "vosotros" (plural is "ustedes"). Buttons, menus and commands use the infinitive ("Guardar cambios"); invitations use the tú imperative ("Descarga WordPress"). Translate every word and phrase of the source; sound natural, not literal.'
+
+capitalization: |
+  - {language} uses sentence case, never English-style Title Case: capitalize only the first word of titles, headings, buttons, menu items and labels ("Lista de usuarios", not "Lista De Usuarios").
+  - If the source starts with a capital letter, the translation does too.
+  - Keep capitals for proper nouns, product and brand names and acronyms (WordPress, Jetpack, RSS, URL).
+  - Do not capitalize days, months, languages or nationalities, even when the English source does (lunes, enero, español).
+
+guidance: 'Spanish (Mexico) translation for WordPress. Follow the es-mx glossary. Theme and plugin names are never translated; their descriptions are. Only error messages that are sentences are translated; variables and error codes stay as in the source. Never leave out words or phrases, and keep placeholders (%s, %d, %1$s), HTML and entities intact. Quotation marks are the high double quotes “…”, never «», single quotes or apostrophes: Haz clic en “Instalar ahora”. Always use the opening marks ¿ and ¡. Numbers use a comma for thousands and a full stop for decimals (1,000.50). Dates put the day first: 24 de diciembre de 2020, 24/12/2020. Key terms: Dashboard = Escritorio; post = entrada; computer = computadora (not ordenador); icon = ícono; video = video (no accent); click = clic; log in = iniciar sesión or acceder; log out = cerrar sesión; email = correo or correo electrónico; default = predeterminado ("por defecto" for "by default"); dismiss = descartar; featured image = imagen destacada; thumbnail = miniatura; review = valoración; bulk actions = acciones masivas or acciones en lote; parent = superior; embed = incrustar; encrypt = cifrar; GDPR = RGPD. Plugin, widget, shortcode, slug, feed, hook, hosting, layout, breadcrumb, offline and frontend stay in English.'
+
+# From the approved translations of wp/dev and wp/dev/admin on
+# translate.wordpress.org, exported on 2026-12-16, and the Guía ("día/mes/año":
+# 24 de diciembre de 2020, 24/12/20, 24/12/2020). "F j, Y" is split in the TM
+# (the long date format, the note date and the post schedule write
+# "j \d\e F \d\e Y"; the daily archive and one plain "F j, Y" write
+# "j F, Y"); the Guía's own example decides it. No clock: the TM keeps
+# "g:i a" in three formats and writes "H:i" in seven.
+dateTime:
+  order: dmy
+  formats:
+    'F j, Y': 'j \d\e F \d\e Y'
+    'M j': 'j M'
+    'n/j/Y': 'd/m/Y'
+
+mistakes: []
+
+patterns:
+  # Guía: tú, not usted. TM: 1 (a real one: "pídale ... para usted").
+  - find: '(?<![\p{L}\p{M}])(?:[Uu]sted|Ud\.)(?![\p{L}\p{M}])'
+    level: hint
+    note: The es_MX team addresses the reader as tú, not usted
+  # Guía: tú. A formal imperative at the start of a sentence, only forms that
+  # cannot be the tú imperative. TM: 4, all real ("Seleccione un layout",
+  # "Póngase en contacto con su host", "Espere otro %2$s").
+  - find: '(?:^|[.:!?]\s+|[¡¿>]\s*)(?:Haga|Introduzca|Seleccione|Pulse|Escriba|Elija|Asegúrese|Inténtelo|Compruebe|Póngase|Contacte|Utilice|Actualice|Ingrese|Vuelva a intentarlo|Espere|Revise|Cree|Añada|Agregue|Guarde|Visite|Copie|Pegue|Instale|Disculpe|Tenga en cuenta)(?![\p{L}\p{M}])'
+    level: hint
+    note: The es_MX team addresses the reader as tú; write "Haz", "Selecciona",
+      "Agrega", "Ten en cuenta"
+
+  # Mexican Spanish has no vosotros. TM: 1 ("habéis instalado tú y otros
+  # usuarios").
+  - find: '(?<![\p{L}\p{M}])(?:vosotr[oa]s|vuestr[oa]s?|podéis|tenéis|habéis|queréis|sois|estáis|hacéis|necesitáis|debéis|tendréis|podréis)(?![\p{L}\p{M}])'
+    ignoreCase: true
+    level: hint
+    note: Mexican Spanish has no vosotros; the plural "you" is ustedes
+      ("han instalado", "pueden")
+
+  # Guía: "En ningún caso es permitido el uso del voseo". TM: 0.
+  - find: '(?<![\p{L}\p{M}])(?:vos|tenés|podés|querés|sabés|hacé)(?![\p{L}\p{M}])'
+    level: hint
+    note: The es_MX team never uses voseo; write "tú", "tienes", "puedes"
+
+  # RAE. A question opens with ¿, an exclamation with ¡. TM: 1 and 2, all
+  # real ("Desea seleccionar ...?", "Instalado!").
+  - find: '^(?![\s\S]*¿)[\s\S]*\p{L}\?(?=\s|$|<|"|”)'
+    level: hint
+    note: Spanish opens a question with "¿", as in "¿Quieres borrarlo?"
+  - find: '^(?![\s\S]*¡)[\s\S]*\p{L}!(?=\s|$|<|"|”)'
+    level: hint
+    note: Spanish opens an exclamation with "¡", as in "¡Listo!"
+
+  # Guía: high double quotes, "nunca comillas bajas, latinas, españolas,
+  # angulares". TM: 18, all es_ES leftovers.
+  - find: '[«»]'
+    level: hint
+    note: The es_MX team uses the high double quotes “…”, not «…», as in
+      Haz clic en “Instalar ahora”
+
+  # Glossary: computer = computadora. TM: 10.
+  - find: '(?<![\p{L}\p{M}])ordenador(?:es)?(?![\p{L}\p{M}])'
+    ignoreCase: true
+    level: hint
+    note: The es-mx glossary writes "computadora", not "ordenador"
+
+  # Glossary: video = video, "sin usar acento". TM: 54, all es_ES leftovers.
+  - find: '(?<![\p{L}\p{M}/_-])vídeos?(?![\p{L}\p{M}])'
+    ignoreCase: true
+    level: hint
+    note: The es-mx glossary writes "video", without an accent
+
+  # Glossary: icon = ícono. Not inside a URL, a class or a file name. TM: 11.
+  - find: '(?<![\p{L}\p{M}/_.-])iconos?(?![\p{L}\p{M}])'
+    ignoreCase: true
+    level: hint
+    note: The es-mx glossary writes "ícono", with an accent
+
+# Spanish puts the full stop after the closing quotation mark. TM: 0 strings
+# end on a quotation. The straight quote is included until the team says if
+# it accepts it (the TM has 263 strings with straight quotes, 15 with “”).
+sentenceEnd:
+  answers:
+    - text: '["”]\.$'
+      source: '\.["”]$'
+    - text: '[?!]["”]$'
+      source: '[?!]["”]$'
+  notEnding: '(\.{3}|…)$'
