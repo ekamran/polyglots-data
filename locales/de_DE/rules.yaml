@@ -34,7 +34,7 @@ capitalization: |
   - Keep product, plugin and theme names exactly as written (WordPress, Jetpack, WooCommerce); they are not translated.
   - A title, heading or label has no full stop at the end, even when the English source has one (SG Titel).
 
-guidance: 'German (Germany) translation for WordPress, informal "du" register. The de glossary has the highest priority, above spelling rules. Translate meaning, not words. Typography: quotation marks „…“; a non-breaking space between a number and % or a unit (40 %), before the dash (–, never — or a hyphen), inside z. B. and d. h., and before the ellipsis character ("Wird gesucht …"), never three full stops; thousands separator is a full stop (1.000.000). Dates: day first, no leading zero (6. Mai 2015, 13.06.2013); 24-hour time; an English "@" in a date becomes a comma. Compounds take hyphens when a part is a product name, abbreviation, letter or digit, or with three or more parts (WordPress-Dashboard, Open-Source-Lizenz). Key terms: site = Website (not Webseite); post = Beitrag; page = Seite; plugin = Plugin; theme = Theme; template = Template; pattern = Vorlage; featured image = Beitragsbild; media library = Mediathek; excerpt = Textauszug; tag = Schlagwort (HTML tag = Tag); user = Benutzer; role = Rolle; account = Konto; log in/out = anmelden/abmelden; upload = hochladen; delete = löschen; email = E-Mail, email address = E-Mail-Adresse; sidebar = Seitenleiste; toolbar = Werkzeugleiste; header/footer = Header/Footer; sorry = leider.'
+guidance: 'German (Germany) translation for WordPress, informal "du" register. The de glossary has the highest priority, above spelling rules. Translate meaning, not words. Typography: quotation marks „…“; a non-breaking space (the character, never &nbsp;) between a number and %, a unit, a currency or Uhr (40 %, 25 kg, 20 EUR, 16:20 Uhr), between the day and the month (6. Mai 2015), before the dash (–, never — or a hyphen), inside z. B. and d. h., and before the ellipsis character ("Wird gesucht …"), never three full stops; thousands separator is a full stop (1.000.000). Dates: day first, no leading zero (13.06.2013); 24-hour time; an English "@" in a date becomes a comma. Compounds take hyphens when a part is a product name, abbreviation, letter or digit, or with three or more parts (WordPress-Dashboard, Open-Source-Lizenz). A link to an English-only page ends with "(engl.)" in the link text. Lists: full sentences start uppercase and end with a full stop; items that continue an intro sentence start lowercase and end with a semicolon, the last with a full stop; keywords take no punctuation. Write out an unclear acronym at first use. Example names are German and fictitious (Hans Mustermann). Key terms: site = Website (not Webseite); post = Beitrag; pattern = Vorlage; featured image = Beitragsbild; media library = Mediathek; tag = Schlagwort (HTML tag = Tag); user = Benutzer; log in/out = anmelden/abmelden; sidebar = Seitenleiste; toolbar = Werkzeugleiste; sorry = leider.'
 
 # From the approved translations of wp/dev and wp/dev/admin on
 # translate.wordpress.org, exported on 2026-12-16. All agree, and match SG
@@ -112,6 +112,29 @@ patterns:
   - find: '(?<![%\p{L}\p{N}])\d+ ?%(?![%\p{L}])'
     level: hint
     note: Put a non-breaking space between the number and %, as "40 %"
+
+  # The same for units, currencies and "Uhr" (Johannes's style guide prompt,
+  # 2026-12-18). Core has it (21 strings, as "%s Uhr" and "%s KB").
+  # Single-letter units (m, g, B) are left out: too many false matches. TM: 0.
+  - find: '(?:\p{N}|%(?:\d\$)?[sd]) (?:Uhr|kg|mg|km|cm|mm|px|rem|pt|KB|kB|MB|GB|TB|Bytes|EUR|USD|€|\$)(?![\p{L}\p{N}])'
+    level: hint
+    note: Put a non-breaking space before the unit, the currency or "Uhr", as "16:20 Uhr" and "20 EUR"
+
+  # A non-breaking space is the U+00A0 character, never the &nbsp; entity
+  # (Johannes's style guide prompt, 2026-12-18). TM: 0.
+  - text: '&nbsp;'
+    level: hint
+    note: Use the non-breaking space character (U+00A0), not the &nbsp; entity
+
+  # HTML quotation entities: German opens with &#8222; and closes with
+  # &#8220; (79 strings in core). The English closing entity, or the English
+  # opening entity at the start of a word, is wrong. TM: 0 each.
+  - find: '&(?:#8221|rdquo);'
+    level: hint
+    note: The German closing quotation mark is &#8220; (“), not &#8221; (”)
+  - find: '(?:^|[\s(>])&(?:#8220|ldquo);(?=[\p{L}\p{N}%<])'
+    level: hint
+    note: The German opening quotation mark is &#8222; („); &#8220; (“) closes the quote
 
   # SG Rechtschreibung, Gedankenstrich: the en dash, with a non-breaking space
   # before it (41 strings in core). TM: 0, 0 and 3 (all real: two browser
