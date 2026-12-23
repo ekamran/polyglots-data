@@ -23,7 +23,7 @@ guidance: |
   The hi_IN glossary is the team's reference; use its terms.
   End a sentence with the danda "।" where the English ends with a full stop, not with a Latin full stop or a vertical bar.
   Write Western digits (0-9), not Devanagari digits.
-  Write the nukta in loanwords that need it, such as "फ़ाइल", "फ़ीड" and "फ़िल्टर".
+  Write the nukta in loanwords from English and Urdu that need it, such as "फ़ाइल", "फ़ीड", "फ़िल्टर" and "ख़ाली", but not on क: "तरीका", "बाकी".
   Interface and technical nouns are usually transliterated, such as "प्लगइन", "पोस्ट", "थीम" and "डैशबोर्ड". General concepts are translated, such as "लेखक", "टिप्पणी", "शीर्षक" and "उपयोगकर्ता".
   Keep acronyms and code in Latin script, such as API, PHP, JSON, CSS, HTML and URL.
   Placeholders may change order, because Hindi puts the verb last, as in "%2$s में से %1$s".
@@ -181,16 +181,16 @@ mistakes:
     note: The glossary writes a shop order as "ऑर्डर" and lists "आर्डर" to avoid; a sort order is "क्रम". Core has 2 "ऑर्डर" and 1 "आर्डर".
   - wrong: लोकेशन
     right: स्थान
-    note: The glossary writes location as "स्थान" and lists "लोकेशन" to avoid. Core has 123 "स्थान" and 0 "लोकेशन".
+    note: The glossary writes location as "स्थान" and lists "लोकेशन" to avoid. Core has 123 "स्थान" and none of "लोकेशन".
   - wrong: कैचे
     right: कैश
-    note: The glossary writes cache as "कैश" and lists "कैचे" to avoid. Core has 30 "कैश" and 0 "कैचे".
+    note: The glossary writes cache as "कैश" and lists "कैचे" to avoid. Core has 30 "कैश" and none of "कैचे".
   - wrong: लॉगिन करें
     right: लॉग इन करें
     note: The glossary writes log in as "लॉग इन करें" and lists "लॉगिन करें" to avoid; the noun login is "लॉगिन". Core has 8 "लॉग इन करें" and 1 "लॉगिन करें".
   - wrong: लॉगआउट करें
     right: लॉग आउट करें
-    note: The glossary writes log out as "लॉग आउट करें" and lists "लॉगआउट करें" to avoid. Core has 2 "लॉग आउट करें" and 0 "लॉगआउट करें".
+    note: The glossary writes log out as "लॉग आउट करें" and lists "लॉगआउट करें" to avoid. Core has 2 "लॉग आउट करें" and none of "लॉगआउट करें".
   - wrong: यूज़रनेम
     right: उपयोगकर्ता नाम
     note: The glossary writes username as "उपयोगकर्ता नाम" and lists "यूज़रनेम" to avoid. Core has 55 "उपयोगकर्ता नाम" and 15 "यूज़रनेम".
@@ -199,13 +199,13 @@ mistakes:
     note: The glossary writes flip as "पलटें" and lists "फ़्लिप" to avoid. Core has 4 "पलटें" and 5 "फ़्लिप".
   - wrong: चेक आउट
     right: चेकआउट
-    note: The glossary writes checkout as "चेकआउट" and lists "चेक आउट" to avoid; "check out" in the sense of have a look is "देखें". Core has 0 "चेकआउट" and 0 "चेक आउट".
+    note: The glossary writes checkout as "चेकआउट" and lists "चेक आउट" to avoid; "check out" in the sense of have a look is "देखें". Core has neither.
   - wrong: स्वरूप अनुपात
     right: आस्पेक्ट रेशियो
     note: The glossary writes aspect ratio as "आस्पेक्ट रेशियो" and lists "स्वरूप अनुपात" to avoid. Core has 2 "आस्पेक्ट रेशियो" and 3 "स्वरूप अनुपात".
   - wrong: पहलू अनुपात
     right: आस्पेक्ट रेशियो
-    note: The glossary writes aspect ratio as "आस्पेक्ट रेशियो" and lists "पहलू अनुपात" to avoid. Core has 2 "आस्पेक्ट रेशियो" and 0 "पहलू अनुपात".
+    note: The glossary writes aspect ratio as "आस्पेक्ट रेशियो" and lists "पहलू अनुपात" to avoid. Core has 2 "आस्पेक्ट रेशियो" and none of "पहलू अनुपात".
   - wrong: पूर्वावलोकन
     right: प्रीव्यू
     note: The glossary writes preview as "प्रीव्यू" and lists "पूर्वावलोकन" to avoid. Core has 9 "प्रीव्यू" and 75 "पूर्वावलोकन".
@@ -217,10 +217,13 @@ mistakes:
     note: The glossary writes form as "फ़ॉर्म" and lists "प्रपत्र" to avoid. Core has 30 "फ़ॉर्म" and 11 "प्रपत्र".
   - wrong: अंशदाता
     right: योगदानकर्ता
-    note: The glossary writes the Contributor role as "योगदानकर्ता" and lists "अंशदाता" to avoid. Core has 7 "योगदानकर्ता" and 0 "अंशदाता".
+    note: The glossary writes the Contributor role as "योगदानकर्ता" and lists "अंशदाता" to avoid. Core has 7 "योगदानकर्ता" and none of "अंशदाता".
   - wrong: अभिदाता
     right: सब्सक्राइबर
-    note: The glossary writes the Subscriber role as "सब्सक्राइबर" and lists "अभिदाता" to avoid. Core has 4 "सब्सक्राइबर" and 0 "अभिदाता".
+    note: The glossary writes the Subscriber role as "सब्सक्राइबर" and lists "अभिदाता" to avoid. Core has 4 "सब्सक्राइबर" and none of "अभिदाता".
+  - wrong: थीम्स
+    right: थीम
+    note: The style guide writes Themes as "थीम", never "थीम्स". Core has 397 "थीम" and 38 "थीम्स".
   - wrong: फॉन्ट
     right: फ़ॉन्ट
     note: Font takes the nukta. Core has 74 "फ़ॉन्ट" and 6 "फॉन्ट".
@@ -244,19 +247,40 @@ mistakes:
     note: Draft takes the nukta. Core has 10 "ड्राफ़्ट" and 18 "ड्राफ्ट".
   - wrong: जोन
     right: ज़ोन
-    note: Zone takes the nukta. Core has 9 "ज़ोन" and 0 "जोन".
+    note: Zone takes the nukta. Core has 9 "ज़ोन" and none of "जोन".
   - wrong: जरूरी
     right: ज़रूरी
     note: The word takes the nukta. Core has 6 "ज़रूरी" and 2 "जरूरी".
   - wrong: जरिए
     right: ज़रिए
-    note: The word takes the nukta. Core has 4 "ज़रिए" and 0 "जरिए".
+    note: The word takes the nukta. Core has 4 "ज़रिए" and none of "जरिए".
   - wrong: दस्तावेज
     right: दस्तावेज़
     note: Document takes the nukta. Core has 51 "दस्तावेज़" and 5 "दस्तावेज".
   - wrong: कस्टमाइज
     right: कस्टमाइज़
     note: Customize takes the nukta. Core has 39 "कस्टमाइज़" and 3 "कस्टमाइज".
+  - wrong: खराब
+    right: ख़राब
+    note: The word takes the nukta. Core has none of "ख़राब" and 3 "खराब".
+  - wrong: खाली
+    right: ख़ाली
+    note: The word takes the nukta. Core has 2 "ख़ाली" and 67 "खाली".
+  - wrong: खुद
+    right: ख़ुद
+    note: The word takes the nukta. Core has none of "ख़ुद" and 12 "खुद".
+  - wrong: गलत
+    right: ग़लत
+    note: The word takes the nukta. Core has 1 "ग़लत" and 27 "गलत".
+  - wrong: गायब
+    right: ग़ायब
+    note: The word takes the nukta. Core has none of "ग़ायब" and 14 "गायब".
+  - wrong: चीज
+    right: चीज़
+    note: The word takes the nukta. Core has 3 "चीज़" and 8 "चीज".
+  - wrong: फ्लो
+    right: फ़्लो
+    note: Flow takes the nukta. Core has 6 "फ़्लो" and 1 "फ्लो".
 
 patterns:
   - find: '[\u0900-\u097F]\.\s*$'
@@ -310,6 +334,9 @@ patterns:
   # From the hi_IN glossary round 2 (2026-12-24): words the glossary lists
   # to avoid that are right in another sense, so each hint needs the English
   # word in the source. Counts as above.
+  - text: क़
+    level: hint
+    note: The style guide says not to use a nukta on क, including in Urdu loanwords, as in "तरीका", "वाकई" and "बाकी". Core still has 3 older translations with "क़" ("वक़्त" twice, "क़िस्म" once).
   - text: क्षमता
     level: hint
     when: { source: 'capabilit' }
