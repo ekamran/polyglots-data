@@ -6,7 +6,7 @@
 #
 # Style guide: https://hi.wordpress.org/team/handbook/style-guide/
 # Its version for agents:
-# https://hi.wordpress.org/team/files/2026/12/wp-hindi-style-agents.txt
+# https://hi.wordpress.org/team/handbook/style-guide-for-agents/
 #
 # Counts are from the approved translations of wp/dev and wp/dev/admin,
 # 8,817 strings including plural forms, exported on 2026-10-19.
@@ -25,7 +25,7 @@ guidance: |
   Write Western digits (0-9), not Devanagari digits.
   Write the nukta in loanwords that need it, such as "फ़ाइल", "फ़ीड" and "फ़िल्टर".
   Interface and technical nouns are usually transliterated, such as "प्लगइन", "पोस्ट", "थीम" and "डैशबोर्ड". General concepts are translated, such as "लेखक", "टिप्पणी", "शीर्षक" and "उपयोगकर्ता".
-  Keep acronyms and code in Latin script, such as API, PHP, JSON, CSS and HTML.
+  Keep acronyms and code in Latin script, such as API, PHP, JSON, CSS, HTML and URL.
   Placeholders may change order, because Hindi puts the verb last, as in "%2$s में से %1$s".
 
 # From the approved translations of wp/dev and wp/dev/admin on
@@ -117,6 +117,147 @@ mistakes:
     right: दिखाई
     note: Use the modern standard ending "दिखाई". Core has 48 "दिखाई" and none of "दिखायी".
 
+  # From the hi_IN glossary round 2 and the style guide for agents, both
+  # updated on 2026-12-24: words the glossary lists to avoid that are wrong
+  # in any string, and the loanwords the guide writes with a nukta. Counts
+  # are from wp/dev and wp/dev/admin, 11,544 translations including
+  # plural forms, exported on 2026-12-24.
+  - wrong: एपीआई
+    right: API
+    note: The glossary keeps API in Latin letters. Core has 29 "API" and 7 "एपीआई".
+  - wrong: सीएसएस
+    right: CSS
+    note: The glossary keeps CSS in Latin letters. Core has 29 "CSS" and 13 "सीएसएस".
+  - wrong: एचटीएमएल
+    right: HTML
+    note: The glossary keeps HTML in Latin letters. Core has 33 "HTML" and 32 "एचटीएमएल".
+  - wrong: पीएचपी
+    right: PHP
+    note: The glossary keeps PHP in Latin letters. Core has 65 "PHP" and 12 "पीएचपी".
+  - wrong: यूआरएल
+    right: URL
+    note: The glossary keeps URL in Latin letters. Core has 53 "URL" and 102 "यूआरएल".
+  - wrong: एबिलिटी
+    right: क्षमता
+    note: The glossary writes ability as "क्षमता" and lists "एबिलिटी" to avoid. Core has 71 "क्षमता" and 8 "एबिलिटी".
+  - wrong: अकाउंट
+    right: खाता
+    note: The glossary writes account as "खाता" and lists "अकाउंट" to avoid. Core has 37 "खाता" and 3 "अकाउंट".
+  - wrong: आर्काइव
+    right: संग्रह
+    note: The glossary writes archive as "संग्रह" and lists "आर्काइव" to avoid. Core has 95 "संग्रह" and 8 "आर्काइव".
+  - wrong: एरे
+    right: ऐरे
+    note: The glossary writes array as "ऐरे" and lists "एरे" to avoid. Core has 27 "ऐरे" and 5 "एरे".
+  - wrong: डाटाबेस
+    right: डेटाबेस
+    note: The glossary writes database as "डेटाबेस" and lists "डाटाबेस" to avoid. Core has 93 "डेटाबेस" and 8 "डाटाबेस".
+  - wrong: आइकॉन
+    right: आइकन
+    note: The glossary writes icon as "आइकन" and lists "आइकॉन" to avoid. Core has 80 "आइकन" and 6 "आइकॉन".
+  - wrong: कंटेंट
+    right: सामग्री
+    note: The glossary writes content as "सामग्री" and lists "कंटेंट" to avoid. Core has 222 "सामग्री" and 8 "कंटेंट".
+  - wrong: स्थानधारक
+    right: प्लेसहोल्डर
+    note: The glossary writes placeholder as "प्लेसहोल्डर" and lists "स्थानधारक" to avoid. Core has 10 "प्लेसहोल्डर" and 1 "स्थानधारक".
+  - wrong: लघुछवि
+    right: थंबनेल
+    note: The glossary writes thumbnail as "थंबनेल" and lists "लघुछवि" to avoid. Core has 7 "थंबनेल" and 10 "लघुछवि".
+  - wrong: पुनर्स्थापित
+    right: बहाल
+    note: The glossary writes restore as "बहाल" and lists "पुनर्स्थापित" to avoid, which reads like reinstall. Core has 33 "बहाल" and 27 "पुनर्स्थापित".
+  - wrong: टेम्प्लेट
+    right: टेम्पलेट
+    note: The glossary writes template as "टेम्पलेट" and lists "टेम्प्लेट" to avoid. Core has 166 "टेम्पलेट" and 38 "टेम्प्लेट".
+  - wrong: पर्मालिंक
+    right: परमालिंक
+    note: The glossary writes permalink as "परमालिंक" and lists "पर्मालिंक" to avoid. Core has 11 "परमालिंक" and 12 "पर्मालिंक".
+  - wrong: हैडर
+    right: हेडर
+    note: The glossary writes header as "हेडर" and lists "हैडर" to avoid. Core has 48 "हेडर" and 18 "हैडर".
+  - wrong: आर्डर
+    right: ऑर्डर
+    note: The glossary writes a shop order as "ऑर्डर" and lists "आर्डर" to avoid; a sort order is "क्रम". Core has 2 "ऑर्डर" and 1 "आर्डर".
+  - wrong: लोकेशन
+    right: स्थान
+    note: The glossary writes location as "स्थान" and lists "लोकेशन" to avoid. Core has 123 "स्थान" and 0 "लोकेशन".
+  - wrong: कैचे
+    right: कैश
+    note: The glossary writes cache as "कैश" and lists "कैचे" to avoid. Core has 30 "कैश" and 0 "कैचे".
+  - wrong: लॉगिन करें
+    right: लॉग इन करें
+    note: The glossary writes log in as "लॉग इन करें" and lists "लॉगिन करें" to avoid; the noun login is "लॉगिन". Core has 8 "लॉग इन करें" and 1 "लॉगिन करें".
+  - wrong: लॉगआउट करें
+    right: लॉग आउट करें
+    note: The glossary writes log out as "लॉग आउट करें" and lists "लॉगआउट करें" to avoid. Core has 2 "लॉग आउट करें" and 0 "लॉगआउट करें".
+  - wrong: यूज़रनेम
+    right: उपयोगकर्ता नाम
+    note: The glossary writes username as "उपयोगकर्ता नाम" and lists "यूज़रनेम" to avoid. Core has 55 "उपयोगकर्ता नाम" and 15 "यूज़रनेम".
+  - wrong: फ़्लिप
+    right: पलटें
+    note: The glossary writes flip as "पलटें" and lists "फ़्लिप" to avoid. Core has 4 "पलटें" and 5 "फ़्लिप".
+  - wrong: चेक आउट
+    right: चेकआउट
+    note: The glossary writes checkout as "चेकआउट" and lists "चेक आउट" to avoid; "check out" in the sense of have a look is "देखें". Core has 0 "चेकआउट" and 0 "चेक आउट".
+  - wrong: स्वरूप अनुपात
+    right: आस्पेक्ट रेशियो
+    note: The glossary writes aspect ratio as "आस्पेक्ट रेशियो" and lists "स्वरूप अनुपात" to avoid. Core has 2 "आस्पेक्ट रेशियो" and 3 "स्वरूप अनुपात".
+  - wrong: पहलू अनुपात
+    right: आस्पेक्ट रेशियो
+    note: The glossary writes aspect ratio as "आस्पेक्ट रेशियो" and lists "पहलू अनुपात" to avoid. Core has 2 "आस्पेक्ट रेशियो" and 0 "पहलू अनुपात".
+  - wrong: पूर्वावलोकन
+    right: प्रीव्यू
+    note: The glossary writes preview as "प्रीव्यू" and lists "पूर्वावलोकन" to avoid. Core has 9 "प्रीव्यू" and 75 "पूर्वावलोकन".
+  - wrong: प्रलेखन
+    right: दस्तावेज़ीकरण
+    note: The glossary writes documentation as "दस्तावेज़ीकरण" and lists "प्रलेखन" to avoid. Core has 14 "दस्तावेज़ीकरण" and 4 "प्रलेखन".
+  - wrong: प्रपत्र
+    right: फ़ॉर्म
+    note: The glossary writes form as "फ़ॉर्म" and lists "प्रपत्र" to avoid. Core has 30 "फ़ॉर्म" and 11 "प्रपत्र".
+  - wrong: अंशदाता
+    right: योगदानकर्ता
+    note: The glossary writes the Contributor role as "योगदानकर्ता" and lists "अंशदाता" to avoid. Core has 7 "योगदानकर्ता" and 0 "अंशदाता".
+  - wrong: अभिदाता
+    right: सब्सक्राइबर
+    note: The glossary writes the Subscriber role as "सब्सक्राइबर" and lists "अभिदाता" to avoid. Core has 4 "सब्सक्राइबर" and 0 "अभिदाता".
+  - wrong: फॉन्ट
+    right: फ़ॉन्ट
+    note: Font takes the nukta. Core has 74 "फ़ॉन्ट" and 6 "फॉन्ट".
+  - wrong: फुटर
+    right: फ़ुटर
+    note: Footer takes the nukta. Core has 6 "फ़ुटर" and 9 "फुटर".
+  - wrong: फोल्डर
+    right: फ़ोल्डर
+    note: Folder takes the nukta. Core has 16 "फ़ोल्डर" and 2 "फोल्डर".
+  - wrong: ब्राउजर
+    right: ब्राउज़र
+    note: Browser takes the nukta. Core has 48 "ब्राउज़र" and 1 "ब्राउजर".
+  - wrong: फील्ड
+    right: फ़ील्ड
+    note: Field takes the nukta. Core has 82 "फ़ील्ड" and 4 "फील्ड".
+  - wrong: फोरम
+    right: फ़ोरम
+    note: Forum takes the nukta. Core has 7 "फ़ोरम" and 1 "फोरम".
+  - wrong: ड्राफ्ट
+    right: ड्राफ़्ट
+    note: Draft takes the nukta. Core has 10 "ड्राफ़्ट" and 18 "ड्राफ्ट".
+  - wrong: जोन
+    right: ज़ोन
+    note: Zone takes the nukta. Core has 9 "ज़ोन" and 0 "जोन".
+  - wrong: जरूरी
+    right: ज़रूरी
+    note: The word takes the nukta. Core has 6 "ज़रूरी" and 2 "जरूरी".
+  - wrong: जरिए
+    right: ज़रिए
+    note: The word takes the nukta. Core has 4 "ज़रिए" and 0 "जरिए".
+  - wrong: दस्तावेज
+    right: दस्तावेज़
+    note: Document takes the nukta. Core has 51 "दस्तावेज़" and 5 "दस्तावेज".
+  - wrong: कस्टमाइज
+    right: कस्टमाइज़
+    note: Customize takes the nukta. Core has 39 "कस्टमाइज़" and 3 "कस्टमाइज".
+
 patterns:
   - find: '[\u0900-\u097F]\.\s*$'
     level: hint
@@ -165,3 +306,139 @@ patterns:
     level: hint
     when: { source: 'locale' }
     note: The style guide writes locale as "लोकेल". "स्थान" means location.
+
+  # From the hi_IN glossary round 2 (2026-12-24): words the glossary lists
+  # to avoid that are right in another sense, so each hint needs the English
+  # word in the source. Counts as above.
+  - text: क्षमता
+    level: hint
+    when: { source: 'capabilit' }
+    note: The glossary writes capability as "अधिकार" and lists "क्षमता" to avoid; "क्षमता" is ability. Core has 12 with "capabilit" in the source.
+  - text: पृष्ठभूमि
+    level: hint
+    when: { source: 'background' }
+    note: The glossary writes background as "बैकग्राउंड" and lists "पृष्ठभूमि" to avoid. Core has 46 with "background" in the source.
+  - text: कार्रवाई
+    level: hint
+    when: { source: 'action' }
+    note: The glossary writes action as "क्रिया" and lists "कार्रवाई" to avoid. Core has 38 with "action" in the source.
+  - text: समर्थन
+    level: hint
+    when: { source: 'support' }
+    note: The glossary writes support as "सहायता" and lists "समर्थन" to avoid (supporting a feature is "सपोर्ट"). Core has 58 with "support" in the source.
+  - find: '(?<![\p{L}\p{M}])वैध(?![\p{L}\p{M}])'
+    level: hint
+    when: { source: 'valid' }
+    note: The glossary writes valid as "मान्य" and lists "वैध" to avoid. Core has 28 with "valid" in the source.
+  - find: '(?<![\p{L}\p{M}])मान(?![\p{L}\p{M}])'
+    level: hint
+    when: { source: 'value' }
+    note: The glossary writes value as "वैल्यू" and lists "मान" to avoid (a price or worth is "मूल्य"). Core has 67 with "value" in the source.
+  - text: निर्देशिका
+    level: hint
+    when: { source: 'director' }
+    note: The glossary writes directory as "डायरेक्टरी" and lists "निर्देशिका" to avoid. Core has 61 with "director" in the source.
+  - text: वर्गीकरण
+    level: hint
+    when: { source: 'taxonom' }
+    note: The glossary writes taxonomy as "टैक्सोनॉमी" and lists "वर्गीकरण" to avoid. Core has 35 with "taxonom" in the source.
+  - text: मापदंड
+    level: hint
+    when: { source: 'parameter' }
+    note: The glossary writes parameter as "पैरामीटर" and lists "मापदंड" to avoid. Core has 1 with "parameter" in the source.
+  - text: विशेषता
+    level: hint
+    when: { source: 'feature' }
+    note: The glossary writes feature as "सुविधा" and lists "विशेषता" to avoid. Core has 5 with "feature" in the source.
+  - text: अनुकूलित
+    level: hint
+    when: { source: 'custom' }
+    note: The glossary writes custom as "कस्टम" and lists "अनुकूलित" to avoid. Core has 39 with "custom" in the source.
+  - find: '(?<![\p{L}\p{M}])पाठ(?![\p{L}\p{M}])'
+    level: hint
+    when: { source: 'text', notSource: 'context' }
+    note: The glossary writes text as "टेक्स्ट" and lists "पाठ" to avoid. Core has 30 with "text" in the source.
+  - text: कचरा
+    level: hint
+    when: { source: 'trash' }
+    note: The glossary writes trash as "ट्रैश" and lists "कचरा" to avoid. Core has 27 with "trash" in the source.
+  - text: सरणी
+    level: hint
+    when: { source: 'array' }
+    note: The glossary writes array as "ऐरे" and lists "सरणी" to avoid. Core has 26 with "array" in the source.
+  - text: पदावनत
+    level: hint
+    when: { source: 'deprecat' }
+    note: The glossary writes deprecated as "अप्रचलित" and lists "पदावनत" to avoid. Core has 7 with "deprecat" in the source.
+  - text: बहिष्कृत
+    level: hint
+    when: { source: 'deprecat' }
+    note: The glossary writes deprecated as "अप्रचलित" and lists "बहिष्कृत" to avoid. Core has 6 with "deprecat" in the source.
+  - text: पुरालेख
+    level: hint
+    when: { source: 'archive' }
+    note: The glossary writes archive as "संग्रह" and lists "पुरालेख" to avoid. Core has 18 with "archive" in the source.
+  - text: अभिलेख
+    level: hint
+    when: { source: 'archive' }
+    note: The glossary writes archive as "संग्रह" and lists "अभिलेख" to avoid. Core has 12 with "archive" in the source.
+  - text: काटें
+    level: hint
+    when: { source: 'crop' }
+    note: The glossary writes crop as "क्रॉप करें" and lists "काटें" to avoid, which is Cut. Core has 1 with "crop" in the source.
+  - text: उल्टा
+    level: hint
+    when: { source: 'flip' }
+    note: The glossary writes flip as "पलटें" and lists "उल्टा" to avoid.
+  - find: '(?<![\p{L}\p{M}])पाद(?![\p{L}\p{M}])'
+    level: hint
+    when: { source: 'footer' }
+    note: The glossary writes footer as "फ़ुटर" and lists "पाद" to avoid. Core has 4 with "footer" in the source.
+  - find: '(?<![\p{L}\p{M}])कड़ी(?![\p{L}\p{M}])'
+    level: hint
+    when: { source: 'link' }
+    note: The glossary writes link as "लिंक" and lists "कड़ी" to avoid. Core has 54 with "link" in the source.
+  - text: प्रश्न
+    level: hint
+    when: { source: 'query' }
+    note: The glossary writes query as "क्वेरी" and lists "प्रश्न" to avoid. Core has 3 with "query" in the source.
+  - text: निर्धारित
+    level: hint
+    when: { source: 'schedul' }
+    note: The glossary writes schedule as "शेड्यूल" and lists "निर्धारित" to avoid. Core has 17 with "schedul" in the source.
+  - text: चिह्न
+    level: hint
+    when: { source: 'icon' }
+    note: The glossary writes icon as "आइकन" and lists "चिह्न" to avoid. Core has 8 with "icon" in the source.
+  - text: आदेश
+    level: hint
+    when: { source: 'order' }
+    note: The glossary writes order as "क्रम" (sort order) or "ऑर्डर" (shop order) and lists "आदेश" to avoid. Core has 1 with "order" in the source.
+  - text: त्रुटि
+    level: hint
+    when: { source: 'bug', notSource: 'debug' }
+    note: The glossary writes bug as "बग" and lists "त्रुटि" to avoid, which is error.
+  - text: सहायता केंद्र
+    level: hint
+    when: { source: 'forum' }
+    note: The glossary writes support forum as "सहायता फ़ोरम" and lists "सहायता केंद्र" to avoid. Core has 1 with "forum" in the source.
+  - find: '(?<![\p{L}\p{M}])जमा(?![\p{L}\p{M}])'
+    level: hint
+    when: { source: 'submit' }
+    note: The glossary writes submit as "सबमिट करें" and lists "जमा" to avoid. Core has 3 with "submit" in the source.
+  - text: प्रस्तुत
+    level: hint
+    when: { source: 'submit' }
+    note: The glossary writes submit as "सबमिट करें" and lists "प्रस्तुत" to avoid. Core has 4 with "submit" in the source.
+  - text: संपादक
+    level: hint
+    when: { source: 'site editor' }
+    note: The glossary writes the site editor as "साइट एडिटर". "संपादक" is a person or the user role. Core has 8 with "site editor" in the source.
+  - text: संपादक
+    level: hint
+    when: { source: 'block editor' }
+    note: The glossary writes the block editor as "ब्लॉक एडिटर". "संपादक" is a person or the user role. Core has 8 with "block editor" in the source.
+  - text: संपादक
+    level: hint
+    when: { source: 'code editor' }
+    note: The glossary writes the code editor as "कोड एडिटर". "संपादक" is a person or the user role. Core has 5 with "code editor" in the source.
