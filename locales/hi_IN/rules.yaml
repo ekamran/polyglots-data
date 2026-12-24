@@ -189,9 +189,6 @@ mistakes:
   - wrong: लॉगआउट करें
     right: लॉग आउट करें
     note: The glossary writes log out as "लॉग आउट करें" and lists "लॉगआउट करें" to avoid. Core has 2 "लॉग आउट करें" and none of "लॉगआउट करें".
-  - wrong: यूज़रनेम
-    right: उपयोगकर्ता नाम
-    note: The glossary writes username as "उपयोगकर्ता नाम" and lists "यूज़रनेम" to avoid. Core has 55 "उपयोगकर्ता नाम" and 15 "यूज़रनेम".
   - wrong: फ़्लिप
     right: पलटें
     note: The glossary writes flip as "पलटें" and lists "फ़्लिप" to avoid. Core has 4 "पलटें" and 5 "फ़्लिप".
@@ -441,6 +438,21 @@ mistakes:
   - wrong: हेडर्स
     right: हेडर
     note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 44 "हेडर" and 4 "हेडर्स".
+
+  # Round 4: words the glossary added or changed on 2026-12-24.
+  - wrong: अल्पविराम
+    right: कॉमा
+    note: The glossary writes comma as "कॉमा" and lists "अल्पविराम" to avoid. Core has 6 "अल्पविराम" and none of "कॉमा".
+  - wrong: वर्डकैम्प
+    right: वर्डकैंप
+    note: The glossary writes WordCamp as "वर्डकैंप" and lists "वर्डकैम्प" to avoid. Core has 1 "वर्डकैंप" and 1 "वर्डकैम्प".
+  - wrong: रिजेक्ट
+    note: The glossary writes reject as "अस्वीकार करें" (rejected, as a status, "अस्वीकृत") and lists "रिजेक्ट करें" to avoid. Core has none of "रिजेक्ट".
+  - wrong: अनुसरण
+    note: The glossary writes follow (a person, a post or comments) as "फ़ॉलो करें" and follow steps or rules as "पालन करें", and lists "अनुसरण करें" to avoid. Core has 1 "अनुसरण".
+  - wrong: यूजरनेम
+    right: यूज़रनेम
+    note: The glossary writes username as "यूज़रनेम", with the nukta. Core has 15 "यूज़रनेम" and none of "यूजरनेम".
 
 patterns:
   - find: '[\u0900-\u097F]\.\s*$'
@@ -702,3 +714,26 @@ patterns:
   - find: '(?<![\p{L}\p{M}])सहेज(?!ें)'
     level: hint
     note: The glossary writes save as "सेव करें" and saved as "सेव किया गया", and lists "सहेजें" to avoid. Core has 70 other forms of "सहेज", such as "सहेजा गया".
+  # Round 4: words the glossary added or changed on 2026-12-24.
+  # "इम्पोर्टर" and "एक्सपोर्टर" (importer, exporter) are not in the
+  # glossary and are left alone. "शाखा", "अपूर्ण" and "उपयोगकर्ता नाम" are
+  # right in other senses, so those hints need the English word in the
+  # source.
+  - find: '(?<![\p{L}\p{M}])इ(?:ं|म्)पोर्ट(?!र)'
+    level: hint
+    note: The glossary writes import as "आयात करें" (the noun "आयात") and lists "इंपोर्ट करें" to avoid. Core has 31 "आयात" and 2 "इम्पोर्ट" outside "इम्पोर्टर".
+  - find: '(?<![\p{L}\p{M}])एक्स्?पोर्ट(?!र)'
+    level: hint
+    note: The glossary writes export as "निर्यात करें" (the noun "निर्यात") and lists "एक्सपोर्ट करें" to avoid. Core has 64 "निर्यात" and 2 "एक्सपोर्ट" outside "एक्सपोर्टर".
+  - text: शाखा
+    level: hint
+    when: { source: 'branch' }
+    note: The glossary writes a Git or SVN branch as "ब्रांच" and lists "शाखा" to avoid. Core has none with "branch" in the source.
+  - text: अपूर्ण
+    level: hint
+    when: { source: 'pending' }
+    note: The glossary writes pending as "लंबित" (pending review "समीक्षा लंबित") and lists "अपूर्ण" to avoid for it. "अपूर्ण" is fine for incomplete. Core has none with "pending" in the source.
+  - find: 'उपयोगकर्ता(?: का)? नाम'
+    level: hint
+    when: { source: 'username' }
+    note: The glossary writes username as "यूज़रनेम" and lists "उपयोगकर्ता नाम" to avoid. A display name stays "उपयोगकर्ता नाम". Core has 55 with "username" in the source.
