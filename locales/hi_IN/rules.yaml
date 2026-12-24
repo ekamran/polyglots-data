@@ -24,8 +24,9 @@ guidance: |
   End a sentence with the danda "।" where the English ends with a full stop, not with a Latin full stop or a vertical bar.
   Write Western digits (0-9), not Devanagari digits.
   Write the nukta in loanwords from English and Urdu that need it, such as "फ़ाइल", "फ़ीड", "फ़िल्टर" and "ख़ाली", but not on क: "तरीका", "बाकी".
-  Interface and technical nouns are usually transliterated, such as "प्लगइन", "पोस्ट", "थीम" and "डैशबोर्ड". General concepts are translated, such as "लेखक", "टिप्पणी", "शीर्षक" and "उपयोगकर्ता".
-  Keep acronyms and code in Latin script, such as API, PHP, JSON, CSS, HTML and URL.
+  Interface and technical nouns are usually transliterated, such as "प्लगइन", "पोस्ट", "थीम" and "डैशबोर्ड", and general concepts translated, such as "लेखक", "टिप्पणी" and "शीर्षक". The real test is everyday speech: use the word people say aloud, such as "फ़ीडबैक" and "बैकग्राउंड".
+  Do not carry the English plural -s into Hindi: "ब्लॉक", "पोस्ट", "थीम". Only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it.
+  Keep acronyms and code in Latin script, such as API, ID, PHP, JSON, CSS, HTML and URL.
   Placeholders may change order, because Hindi puts the verb last, as in "%2$s में से %1$s".
 
 # From the approved translations of wp/dev and wp/dev/admin on
@@ -43,9 +44,6 @@ dateTime:
     'M j': 'j M'
 
 mistakes:
-  - wrong: इंस्टॉल
-    right: स्थापित
-    note: The glossary writes install as "स्थापित". Core has 137 "स्थापित" and 13 "इंस्टॉल".
   - wrong: अद्यतन
     right: अपडेट
     note: The glossary writes update as "अपडेट". Core has 277 "अपडेट" and 30 "अद्यतन".
@@ -210,8 +208,8 @@ mistakes:
     right: प्रीव्यू
     note: The glossary writes preview as "प्रीव्यू" and lists "पूर्वावलोकन" to avoid. Core has 9 "प्रीव्यू" and 75 "पूर्वावलोकन".
   - wrong: प्रलेखन
-    right: दस्तावेज़ीकरण
-    note: The glossary writes documentation as "दस्तावेज़ीकरण" and lists "प्रलेखन" to avoid. Core has 14 "दस्तावेज़ीकरण" and 4 "प्रलेखन".
+    right: दस्तावेज़
+    note: The glossary writes documentation as "दस्तावेज़", the same word as document, and lists "प्रलेखन" to avoid. Core has 51 "दस्तावेज़" and 4 "प्रलेखन".
   - wrong: प्रपत्र
     right: फ़ॉर्म
     note: The glossary writes form as "फ़ॉर्म" and lists "प्रपत्र" to avoid. Core has 30 "फ़ॉर्म" and 11 "प्रपत्र".
@@ -281,6 +279,168 @@ mistakes:
   - wrong: फ्लो
     right: फ़्लो
     note: Flow takes the nukta. Core has 6 "फ़्लो" and 1 "फ्लो".
+
+  # From the hi_IN glossary and both style guides as final on 2026-12-24
+  # (round 3): new words the glossary lists to avoid that are wrong in any
+  # string. Counts as above.
+  - wrong: व्यवस्थापक
+    note: The glossary lists "व्यवस्थापक" to avoid. Admin (admin area, admin bar, admin screens) is "एडमिन" and Super Admin "सुपर एडमिन"; the user role Administrator, and administrator in prose, is "प्रशासक". Core has 16 "एडमिन" and 51 "व्यवस्थापक".
+  - wrong: पुनः प्रयास करें
+    right: फिर से कोशिश करें
+    note: The glossary writes try again as "फिर से कोशिश करें" and lists "पुनः प्रयास करें" to avoid. Core has 1 "फिर से कोशिश करें" and 20 "पुनः प्रयास करें".
+  - wrong: पुनः लोड करें
+    right: फिर से लोड करें
+    note: The glossary writes reload as "फिर से लोड करें" and lists "पुनः लोड करें" to avoid. Core has 1 "फिर से लोड करें" and 10 "पुनः लोड करें".
+  - wrong: अधिक जानें
+    right: और जानें
+    note: The glossary writes learn more as "और जानें" and lists "अधिक जानें" to avoid. Core has 11 "और जानें" and 10 "अधिक जानें".
+  - wrong: तृतीय पक्ष
+    right: थर्ड पार्टी
+    note: The glossary writes third-party as "थर्ड पार्टी" and lists "तृतीय पक्ष" to avoid. Core has none of "थर्ड पार्टी" and 7 "तृतीय पक्ष".
+  - wrong: तीसरे पक्ष
+    right: थर्ड पार्टी
+    note: The glossary writes third-party as "थर्ड पार्टी" and lists "तीसरे पक्ष" to avoid. Core has 3 "तीसरे पक्ष".
+  - wrong: अभिगम्यता
+    right: एक्सेसिबिलिटी
+    note: The glossary writes accessibility as "एक्सेसिबिलिटी" and lists "अभिगम्यता" to avoid. Core has 4 "एक्सेसिबिलिटी" and 5 "अभिगम्यता".
+  - wrong: मार्गदर्शिका
+    right: गाइड
+    note: The glossary writes guide as "गाइड" and lists "मार्गदर्शिका" to avoid. Core has 6 "गाइड" and 7 "मार्गदर्शिका".
+  - wrong: परियोजना
+    right: प्रोजेक्ट
+    note: The glossary writes project as "प्रोजेक्ट" and lists "परियोजना" to avoid. Core has 5 "प्रोजेक्ट" and 3 "परियोजना".
+  - wrong: कम्युनिटी
+    right: समुदाय
+    note: The glossary writes community as "समुदाय" and lists "कम्युनिटी" to avoid. Core has 4 "समुदाय" and 1 "कम्युनिटी".
+  - wrong: खोजशब्द
+    right: कीवर्ड
+    note: The glossary writes keyword as "कीवर्ड" and lists "खोजशब्द" to avoid. Core has 16 "कीवर्ड" and 1 "खोजशब्द".
+  - wrong: फीडबैक
+    right: फ़ीडबैक
+    note: The glossary writes feedback as "फ़ीडबैक", with the nukta. Core has neither.
+  - wrong: छवि सुधारें
+    right: क्रॉप करें
+    note: The glossary writes crop as "क्रॉप करें" and lists "छवि सुधारें" to avoid. Core has 4 "क्रॉप करें" and 2 "छवि सुधारें".
+  - wrong: असफल
+    right: विफल
+    note: The glossary writes failed as "विफल" (something failed is "विफल रहा") and lists "असफल" to avoid. Core has 104 "विफल" and 19 "असफल".
+  - wrong: पंजीकरण करें
+    right: रजिस्टर करें
+    note: The glossary writes register as "रजिस्टर करें" and lists "पंजीकरण करें" to avoid. Core has neither.
+  - wrong: पंजीकृत
+    note: The glossary lists "पंजीकृत" to avoid. Registered users are "रजिस्टर्ड उपयोगकर्ता"; "is registered" is "रजिस्टर किया गया". Core has 70 "पंजीकृत" and none of "रजिस्टर्ड".
+  - wrong: सदस्यता लें
+    right: सब्सक्राइब करें
+    note: The glossary writes subscribe as "सब्सक्राइब करें" and lists "सदस्यता लें" to avoid. Core has neither.
+  - wrong: यूयूआईडी
+    right: UUID
+    note: The glossary keeps UUID in Latin letters and lists "यूयूआईडी" to avoid. Core has 3 "यूयूआईडी".
+  - wrong: यूयूआइडी
+    right: UUID
+    note: The glossary keeps UUID in Latin letters and lists "यूयूआइडी" to avoid. Core has 3 "यूयूआइडी".
+  - wrong: जीयूआईडी
+    right: GUID
+    note: The glossary keeps GUID in Latin letters and lists "जीयूआईडी" to avoid. Core has 2 "GUID" and 1 "जीयूआईडी".
+  - wrong: फ्रंट
+    right: फ़्रंट
+    note: Front takes the nukta, as in the glossary's front end, "फ़्रंट-एंड". Core has 1 "फ़्रंट" and 8 "फ्रंट".
+  - wrong: वैकल्पिक टेक्स्ट
+    right: ऑल्ट टेक्स्ट
+    note: The glossary writes alt text as "ऑल्ट टेक्स्ट" and lists "वैकल्पिक टेक्स्ट" to avoid. Core has none of "ऑल्ट टेक्स्ट" and 3 "वैकल्पिक टेक्स्ट".
+  - wrong: अनुमोदित
+    right: स्वीकृत
+    note: The glossary writes approve as "स्वीकृत करें", approved as "स्वीकृत", and lists "अनुमोदित करें" to avoid. Core has 33 "स्वीकृत" and 5 "अनुमोदित".
+  - wrong: दिनांक
+    right: तारीख़
+    note: The glossary writes date as "तारीख़" and lists "दिनांक" to avoid. Core has none of "तारीख़" and 37 "दिनांक".
+  - wrong: तिथि
+    right: तारीख़
+    note: The glossary writes date as "तारीख़" and lists "तिथि" to avoid. Core has none of "तारीख़" and 45 "तिथि".
+  - wrong: तारीख
+    right: तारीख़
+    note: Date takes the nukta, as in the glossary's "तारीख़". Core has none of "तारीख़" and 36 "तारीख".
+  - wrong: दस्तावेज़ीकरण
+    right: दस्तावेज़
+    note: The glossary writes documentation as "दस्तावेज़", the same word as document, and lists "दस्तावेज़ीकरण" to avoid. Core has 51 "दस्तावेज़" and 14 "दस्तावेज़ीकरण".
+  - wrong: प्रारूप
+    note: The glossary lists "प्रारूप" to avoid. Format, as in post format, is "फ़ॉर्मेट"; a draft is "ड्राफ़्ट". Core has 6 "फ़ॉर्मेट" and 101 "प्रारूप".
+  - wrong: विशेष रूप से प्रदर्शित
+    right: फ़ीचर्ड
+    note: The glossary writes featured as "फ़ीचर्ड", as in "फ़ीचर्ड चित्र", and lists "विशेष रूप से प्रदर्शित" to avoid. Core has 3 "फ़ीचर्ड" and 2 "विशेष रूप से प्रदर्शित".
+  - wrong: सहेजें
+    right: सेव करें
+    note: The glossary writes save as "सेव करें" and lists "सहेजें" to avoid. Core has 2 "सेव करें" and 26 "सहेजें".
+  - wrong: चयनित
+    note: The glossary lists "चयनित" to avoid. Selected is "चुना गया" or "चुने गए"; the noun selection stays "चयन". Core has 9 "चुना गया" and 76 "चयनित".
+  - wrong: प्रश्न
+    note: The glossary lists "प्रश्न" to avoid. A question is "सवाल" and a database query "क्वेरी". Core has 1 "सवाल" and 6 "प्रश्न".
+  - wrong: ज़िप
+    right: ZIP
+    note: The glossary keeps ZIP in Latin letters and lists "ज़िप" to avoid. The extension .zip stays as it is. Core has 1 "ZIP" and 5 "ज़िप".
+
+  # Round 3: the style guide does not carry the English plural -s into
+  # Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. These are the
+  # glossary nouns that core writes with -s.
+  - wrong: ब्लॉक्स
+    right: ब्लॉक
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 392 "ब्लॉक" and 11 "ब्लॉक्स".
+  - wrong: टैग्स
+    right: टैग
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 112 "टैग" and 18 "टैग्स".
+  - wrong: लिंक्स
+    right: लिंक
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 272 "लिंक" and 25 "लिंक्स".
+  - wrong: पैटर्न्स
+    right: पैटर्न
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 142 "पैटर्न" and 6 "पैटर्न्स".
+  - wrong: विजेट्स
+    right: विजेट
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 129 "विजेट" and 23 "विजेट्स".
+  - wrong: पोस्ट्स
+    right: पोस्ट
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 570 "पोस्ट" and 5 "पोस्ट्स".
+  - wrong: टेम्पलेट्स
+    right: टेम्पलेट
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 159 "टेम्पलेट" and 8 "टेम्पलेट्स".
+  - wrong: टर्म्स
+    right: टर्म
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 69 "टर्म" and 19 "टर्म्स".
+  - wrong: स्टाइल्स
+    right: स्टाइल
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 69 "स्टाइल" and 9 "स्टाइल्स".
+  - wrong: अपडेट्स
+    right: अपडेट
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 363 "अपडेट" and 8 "अपडेट्स".
+  - wrong: फ़ॉन्ट्स
+    right: फ़ॉन्ट
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 70 "फ़ॉन्ट" and 4 "फ़ॉन्ट्स".
+  - wrong: फ़ील्ड्स
+    right: फ़ील्ड
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 79 "फ़ील्ड" and 3 "फ़ील्ड्स".
+  - wrong: फ़िल्टर्स
+    right: फ़िल्टर
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 85 "फ़िल्टर" and 2 "फ़िल्टर्स".
+  - wrong: ट्रैकबैक्स
+    right: ट्रैकबैक
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 12 "ट्रैकबैक" and 6 "ट्रैकबैक्स".
+  - wrong: पिंगबैक्स
+    right: पिंगबैक
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 15 "पिंगबैक" and 3 "पिंगबैक्स".
+  - wrong: अपलोड्स
+    right: अपलोड
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 194 "अपलोड" and 4 "अपलोड्स".
+  - wrong: बग्स
+    right: बग
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 15 "बग" and 4 "बग्स".
+  - wrong: स्ट्रिंग्स
+    right: स्ट्रिंग
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 80 "स्ट्रिंग" and 2 "स्ट्रिंग्स".
+  - wrong: इवेंट्स
+    right: इवेंट
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 5 "इवेंट" and 2 "इवेंट्स".
+  - wrong: हेडर्स
+    right: हेडर
+    note: The style guide does not carry the English plural -s into Hindi; only "प्लगइन्स", "सेटिंग्स" and "टूल्स" keep it. Core has 44 "हेडर" and 4 "हेडर्स".
 
 patterns:
   - find: '[\u0900-\u097F]\.\s*$'
@@ -380,7 +540,7 @@ patterns:
   - text: अनुकूलित
     level: hint
     when: { source: 'custom' }
-    note: The glossary writes custom as "कस्टम" and lists "अनुकूलित" to avoid. Core has 39 with "custom" in the source.
+    note: The glossary writes custom as "कस्टम" and customize as "कस्टमाइज़ करें", and lists "अनुकूलित" to avoid. Core has 39 with "custom" in the source.
   - find: '(?<![\p{L}\p{M}])पाठ(?![\p{L}\p{M}])'
     level: hint
     when: { source: 'text', notSource: 'context' }
@@ -416,7 +576,7 @@ patterns:
   - text: उल्टा
     level: hint
     when: { source: 'flip' }
-    note: The glossary writes flip as "पलटें" and lists "उल्टा" to avoid.
+    note: The glossary writes flip as "पलटें" and lists "उल्टा" to avoid. Core has none with "flip" in the source.
   - find: '(?<![\p{L}\p{M}])पाद(?![\p{L}\p{M}])'
     level: hint
     when: { source: 'footer' }
@@ -425,10 +585,6 @@ patterns:
     level: hint
     when: { source: 'link' }
     note: The glossary writes link as "लिंक" and lists "कड़ी" to avoid. Core has 54 with "link" in the source.
-  - text: प्रश्न
-    level: hint
-    when: { source: 'query' }
-    note: The glossary writes query as "क्वेरी" and lists "प्रश्न" to avoid. Core has 3 with "query" in the source.
   - text: निर्धारित
     level: hint
     when: { source: 'schedul' }
@@ -439,12 +595,11 @@ patterns:
     note: The glossary writes icon as "आइकन" and lists "चिह्न" to avoid. Core has 8 with "icon" in the source.
   - text: आदेश
     level: hint
-    when: { source: 'order' }
-    note: The glossary writes order as "क्रम" (sort order) or "ऑर्डर" (shop order) and lists "आदेश" to avoid. Core has 1 with "order" in the source.
+    note: The glossary lists "आदेश" to avoid. A command is "कमांड", a sort order "क्रम", a shop order "ऑर्डर", and "in order to" is "ताकि" or "के लिए". Core has 4 "आदेश", 3 for "command" and 1 for "order".
   - text: त्रुटि
     level: hint
     when: { source: 'bug', notSource: 'debug' }
-    note: The glossary writes bug as "बग" and lists "त्रुटि" to avoid, which is error.
+    note: The glossary writes bug as "बग" and lists "त्रुटि" to avoid, which is error. Core has none with "bug" in the source.
   - text: सहायता केंद्र
     level: hint
     when: { source: 'forum' }
@@ -469,3 +624,81 @@ patterns:
     level: hint
     when: { source: 'code editor' }
     note: The glossary writes the code editor as "कोड एडिटर". "संपादक" is a person or the user role. Core has 5 with "code editor" in the source.
+
+  # Round 3 (2026-12-24): the glossary keeps ID in Latin and lists "आईडी"
+  # to avoid. A hint, not a mistake, because "आईडी" also ends "यूयूआईडी"
+  # (UUID) and "जीयूआईडी" (GUID), which have their own entries and where
+  # "ID" would be the wrong fix; the hint matches only at the start of a word.
+  - find: '(?<![\p{L}\p{M}])आईडी'
+    level: hint
+    note: The glossary keeps ID in Latin letters and lists "आईडी" to avoid. Core has 5 "ID" and 122 with "आईडी" at the start of a word.
+  # Round 3 (2026-12-24): words the glossary lists to avoid whose fix
+  # depends on the string. "क्रमबद्ध करें" becomes "सॉर्ट करें" on a button but
+  # "सॉर्ट" before a colon; the others are right in another sense, so each
+  # needs the English word in the source.
+  - text: क्रमबद्ध करें
+    level: hint
+    note: The glossary writes sort as "सॉर्ट करें" for a button or action and "सॉर्ट" for a label before a colon, as in "Sort:", and lists "क्रमबद्ध करें" to avoid. "क्रमबद्ध" alone, as in an ordered list, is fine. Core has 6 "क्रमबद्ध करें", one of them "क्रमबद्ध करें:" for "Sort by:".
+  - find: '(?<![\p{L}\p{M}])नोटिस(?!\s*(?:कर|किय|कीज))'
+    level: hint
+    when: { source: 'notice' }
+    note: The glossary writes a notice (the noun, a message shown to the user) as "सूचना" and lists "नोटिस" to avoid. The verb to notice is skipped where it is followed by a form of "करना" ("नोटिस करें", "नोटिस किया", "नोटिस कीजिए"); "नोटिस की" can be either, so it is still flagged. Core has 4 with "notice" in the source.
+  - find: '(?<![\p{L}\p{M}])विकास(?![\p{L}\p{M}])'
+    level: hint
+    when: { source: 'develop' }
+    note: The glossary writes development as "डेवलपमेंट" and a development version as "डेवलपमेंट संस्करण", and lists "विकास" to avoid. Core has 4 with "develop" in the source.
+  - find: '(?<![\p{L}\p{M}])उत्तर(?![\p{L}\p{M}])'
+    level: hint
+    when: { source: 'repl' }
+    note: The glossary writes reply as "जवाब", and the button as "जवाब दें", and lists "उत्तर" to avoid. Core has 13 with "repl" in the source.
+  - find: '(?<![\p{L}\p{M}])पथ(?![\p{L}\p{M}])'
+    level: hint
+    when: { source: 'path' }
+    note: The glossary writes a file or URL path as "पाथ" and lists "पथ" to avoid. Core has 11 with "path" in the source.
+  - text: निकालें
+    level: hint
+    when: { source: 'remove' }
+    note: The glossary writes remove as "हटाएँ" and lists "निकालें" to avoid. Core has 5 with "remove" in the source.
+  - find: 'छा[ँं]टें'
+    level: hint
+    when: { source: 'sort' }
+    note: The glossary writes sort as "सॉर्ट करें", or "सॉर्ट" for a label before a colon, and lists "छाँटें" to avoid. Core has 4 "छांटें", written with the anusvara, for "Sort ascending" and "Sort descending".
+  - text: सुलभता
+    level: hint
+    when: { source: 'accessib' }
+    note: The glossary writes accessibility as "एक्सेसिबिलिटी" and lists "सुलभता" to avoid. Core has none of "सुलभता".
+  - text: उपशीर्षक
+    level: hint
+    when: { source: 'subtitle' }
+    note: The glossary writes video subtitles as "सबटाइटल" and lists "उपशीर्षक" to avoid. A subheading stays "उपशीर्षक". Core has 7 with "subtitle" in the source.
+  # Round 3: install, generate, required, feedback, registration and save.
+  # "स्थापित" and "स्थापना" are right for establish, "उत्पन्न" for arise,
+  # "आवश्यक" for necessary and "प्रतिक्रिया" for response, so those hints
+  # need the English word in the source. The whole-word "आवश्यक" leaves
+  # "आवश्यकता" (requirement) alone.
+  - text: स्थापित
+    level: hint
+    when: { source: 'install' }
+    note: The glossary writes install as "इंस्टॉल करें" (installed "इंस्टॉल किया गया", installing "इंस्टॉल हो रहा है") and lists "स्थापित" to avoid. Core has 111 with "install" in the source.
+  - text: स्थापना
+    level: hint
+    when: { source: 'install' }
+    note: The glossary writes installation as "इंस्टॉलेशन" and lists "स्थापना" to avoid. Core has 30 with "install" in the source.
+  - text: उत्पन्न
+    level: hint
+    when: { source: 'generat' }
+    note: The glossary writes generate as "जनरेट करें" (generated "जनरेट किया गया", generating "जनरेट हो रहा है") and lists "उत्पन्न करें" to avoid. Core has 15 with "generat" in the source.
+  - find: '(?<![\p{L}\p{M}])आवश्यक(?![\p{L}\p{M}])'
+    level: hint
+    when: { source: 'requir' }
+    note: The glossary writes required as "ज़रूरी", in a label and in a sentence, and lists "आवश्यक" to avoid. Core has 64 with "requir" in the source.
+  - text: प्रतिक्रिया
+    level: hint
+    when: { source: 'feedback' }
+    note: The glossary writes feedback as "फ़ीडबैक" and lists "प्रतिक्रिया" to avoid for it. "प्रतिक्रिया" is fine for a response. Core has 3 with "feedback" in the source.
+  - find: '(?<![\p{L}\p{M}])पंजीकरण(?!\s*कर)'
+    level: hint
+    note: The glossary writes registration as "रजिस्ट्रेशन" and register as "रजिस्टर करें". Core has 1 "रजिस्ट्रेशन" and 40 "पंजीकरण".
+  - find: '(?<![\p{L}\p{M}])सहेज(?!ें)'
+    level: hint
+    note: The glossary writes save as "सेव करें" and saved as "सेव किया गया", and lists "सहेजें" to avoid. Core has 70 other forms of "सहेज", such as "सहेजा गया".
